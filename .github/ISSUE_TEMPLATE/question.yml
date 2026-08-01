@@ -1,0 +1,32 @@
+name: Question / Support
+description: Ask a question about Launchpad before or after purchasing
+title: "[Question]: "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This repo is a public showcase — the full source isn't here.
+        For purchase/access questions, see the README's "Get Launchpad" section.
+        Use this template for general questions about features, setup, or compatibility.
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: What would you like to know?
+    validations:
+      required: true
+  - type: dropdown
+    id: site-type
+    attributes:
+      label: Which site type are you interested in?
+      options:
+        - SaaS
+        - Portfolio
+        - Agency
+        - E-commerce
+        - Content
+        - Marketing
+        - Not sure yet
+    validations:
+      required: false

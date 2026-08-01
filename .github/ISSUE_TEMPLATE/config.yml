@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Purchase / Get Access
+    url: https://your-storefront-link-here.com
+    about: Get the full Launchpad source code and license.
+  - name: General Discussion
+    url: https://github.com/BZDevelopments/launchpad-showcase/discussions
+    about: Chat about features, use cases, or feedback.
