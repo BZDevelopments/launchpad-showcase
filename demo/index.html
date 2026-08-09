@@ -7,7 +7,7 @@
   <meta name="description" content="Try Launchpad interactively. Change the site type, name, and color — the preview updates live to show exactly what ships." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -22,10 +22,6 @@
       --sh-muted: #888899;
       --sh-dim: #555566;
       --sh-accent: #b87333;
-      --c-blue: #79b8ff;
-      --c-green: #9ece6a;
-      --c-red: #ef4444;
-      --code-bg: #0d0d12;
     }
 
     html, body { height: 100%; background: var(--sh-bg); color: var(--sh-text); font-family: 'Inter', sans-serif; font-size: 14px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
@@ -49,6 +45,10 @@
     .wm { display:flex; gap:5px; }
     .wm-dot { width:10px; height:10px; border-radius:50%; }
     .panel-fname { font-family:'Fira Code',monospace; font-size:11px; color:var(--sh-muted); margin-left:4px; }
+    
+    /* Config notice */
+    .cfg-notice { margin:16px 16px 0; padding:12px; background:rgba(184,115,51,.08); border:1px solid rgba(184,115,51,.2); border-radius:8px; font-size:11px; color:#d4945a; line-height:1.5; }
+
     .cfg-scroll { flex:1; overflow-y:auto; padding:18px 16px; display:flex; flex-direction:column; gap:22px; }
     .cfg-scroll::-webkit-scrollbar { width:3px; }
     .cfg-scroll::-webkit-scrollbar-thumb { background:var(--sh-border); border-radius:4px; }
@@ -73,6 +73,16 @@
     .sw:hover { transform:scale(1.15); }
     .sw.active { border-color:#fff; }
 
+    /* toggles */
+    .tog-row { display:flex; align-items:center; justify-content:space-between; padding:7px 10px; background:var(--sh-surf2); border-radius:7px; border:1px solid rgba(45,45,53,.5); }
+    .tog-name { font-size:11px; font-weight:500; color:var(--sh-muted); }
+    .tog { position:relative; width:30px; height:16px; flex-shrink:0; cursor:pointer; }
+    .tog input { opacity:0; width:0; height:0; position:absolute; }
+    .tog-track { position:absolute; inset:0; background:var(--sh-border); border-radius:16px; transition:background .18s; }
+    .tog input:checked + .tog-track { background:var(--sh-accent); }
+    .tog-track::after { content:''; position:absolute; top:2px; left:2px; width:12px; height:12px; background:white; border-radius:50%; transition:transform .18s; }
+    .tog input:checked + .tog-track::after { transform:translateX(14px); }
+
     /* PREVIEW PANEL */
     .prev-panel { flex:1; display:flex; flex-direction:column; overflow:hidden; }
     .prev-bar { display:flex; align-items:center; gap:8px; padding:9px 16px; background:var(--sh-surf); border-bottom:1px solid var(--sh-border); flex-shrink:0; }
@@ -80,85 +90,114 @@
     .url-lock { color:#22c55e; font-size:9px; }
     .url-txt { font-family:'Fira Code',monospace; font-size:11px; color:var(--sh-muted); }
     .prev-wrap { flex:1; overflow:hidden; }
-    .prev-scroll { width:100%; height:100%; overflow-y:auto; overflow-x:hidden; background:#fff;}
+    .prev-scroll { width:100%; height:100%; overflow-y:auto; overflow-x:hidden; background:var(--sh-bg); }
     .prev-scroll::-webkit-scrollbar { width:4px; }
-    .prev-scroll::-webkit-scrollbar-thumb { background:#d0c8bf; border-radius:4px; }
+    .prev-scroll::-webkit-scrollbar-thumb { background:var(--sh-border); border-radius:4px; }
 
-    /* ========== PREVIEW THEME — mirrors globals.css light mode ========== */
+    /* ========== PREVIEW THEME ========== */
     .prev-root {
-      --bg: #f9f7f4;
-      --fg: #2c2416;
-      --card: #ffffff;
       --primary: #b87333;
-      --primary-fg: #ffffff;
-      --muted: #f2ede6;
-      --muted-fg: #7a6b58;
-      --border: #e3dbd0;
       --r: 12px;
       --r-xl: 20px;
       --ff-display: 'Playfair Display', Georgia, serif;
       --ff-sans: 'Inter', system-ui, sans-serif;
       --ff-mono: 'Fira Code', monospace;
-      background: var(--bg);
-      color: var(--fg);
-      font-family: var(--ff-sans);
       min-height: 100%;
       transition: opacity 0.2s;
     }
 
-    /* NAV */
-    .p-nav { position:sticky; top:0; z-index:50; border-bottom:1px solid rgba(227,219,208,.6); background:rgba(249,247,244,.88); backdrop-filter:blur(12px); }
-    .p-nav-in { max-width:900px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; padding:14px 24px; }
-    .p-brand { display:flex; align-items:center; gap:8px; font-weight:600; color:var(--fg); text-decoration:none; font-size:15px; }
-    .p-brand-icon { width:30px; height:30px; border-radius:8px; display:flex; align-items:center; justify-content:center; flex-shrink:0; color:white; font-size:13px; background:var(--primary); }
+    /* Light Theme */
+    .prev-root.theme-light {
+      --bg: #f9f7f4;
+      --fg: #2c2416;
+      --card: #ffffff;
+      --muted: #f2ede6;
+      --muted-fg: #7a6b58;
+      --border: #e3dbd0;
+    }
+
+    /* Dark Theme */
+    .prev-root.theme-dark {
+      --bg: #1a1716;
+      --fg: #f5f5f5;
+      --card: #252220;
+      --muted: #332f2c;
+      --muted-fg: #9e9894;
+      --border: #3d3936;
+    }
+
+    .prev-root {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--ff-sans);
+    }
+
+    /* SHARED COMPONENTS */
+    .p-nav { position:sticky; top:0; z-index:50; border-bottom:1px solid var(--border); background:var(--bg); opacity:0.95; backdrop-filter:blur(12px); }
+    .p-nav-in { max-width:1000px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; padding:16px 24px; }
+    .p-brand { display:flex; align-items:center; gap:8px; font-weight:600; color:var(--fg); text-decoration:none; font-size:16px; }
+    .p-brand-icon { width:28px; height:28px; border-radius:6px; display:flex; align-items:center; justify-content:center; flex-shrink:0; color:white; font-size:12px; background:var(--primary); }
     .p-brand-name { font-family:var(--ff-display); }
     .p-nav-links { display:flex; align-items:center; gap:28px; }
-    .p-nav-link { font-size:13px; color:var(--muted-fg); text-decoration:none; }
+    .p-nav-link { font-size:14px; font-weight:500; color:var(--muted-fg); text-decoration:none; transition:color .15s; }
     .p-nav-link:hover { color:var(--fg); }
-    .p-cta { padding:8px 16px; border-radius:9px; font-size:13px; font-weight:600; text-decoration:none; border:none; cursor:pointer; font-family:var(--ff-sans); color:white; background:var(--primary); }
+    .p-cta { padding:10px 18px; border-radius:10px; font-size:13px; font-weight:600; text-decoration:none; border:none; cursor:pointer; font-family:var(--ff-sans); color:white; background:var(--primary); transition:opacity .15s; }
+    .p-cta:hover { opacity:0.9; }
 
-    /* LAYOUT */
-    .p-sec { padding:72px 24px; }
-    .p-sec-sm { padding:48px 24px; }
-    .p-in { max-width:900px; margin:0 auto; }
-    .p-in-n { max-width:660px; margin:0 auto; }
-    .p-muted { background:var(--muted); }
-    .p-border-y { border-top:1px solid var(--border); border-bottom:1px solid var(--border); background:var(--muted); }
-    .p-center { text-align:center; }
-
+    /* LAYOUT UTILS */
+    .p-sec { padding:80px 24px; }
+    .p-in { max-width:1000px; margin:0 auto; }
+    .p-in-n { max-width:760px; margin:0 auto; }
+    
     /* TYPOGRAPHY */
-    .p-eyebrow { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; margin-bottom:10px; color:var(--primary); }
-    .p-h1 { font-family:var(--ff-display); font-size:52px; font-weight:800; line-height:1.1; letter-spacing:-.01em; color:var(--fg); margin-bottom:18px; }
-    .p-h2 { font-family:var(--ff-display); font-size:30px; font-weight:700; line-height:1.2; color:var(--fg); margin-bottom:10px; }
-    .p-lead { font-size:16px; color:var(--muted-fg); line-height:1.7; margin-bottom:26px; }
+    .p-eyebrow { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; margin-bottom:16px; color:var(--primary); }
+    .p-h1 { font-family:var(--ff-display); font-size:56px; font-weight:800; line-height:1.1; letter-spacing:-.01em; color:var(--fg); margin-bottom:24px; }
+    .p-h2 { font-family:var(--ff-display); font-size:36px; font-weight:700; line-height:1.2; color:var(--fg); margin-bottom:16px; }
+    .p-lead { font-size:18px; color:var(--muted-fg); line-height:1.7; margin-bottom:32px; }
 
     /* BUTTONS */
-    .p-btn { display:inline-flex; align-items:center; gap:8px; padding:12px 26px; border-radius:10px; font-size:14px; font-weight:600; font-family:var(--ff-sans); text-decoration:none; border:none; cursor:pointer; transition:all .15s; }
-    .p-btn-p { background:var(--primary); color:white; }
+    .p-btn { display:inline-flex; align-items:center; gap:8px; padding:14px 28px; border-radius:12px; font-size:15px; font-weight:600; font-family:var(--ff-sans); text-decoration:none; border:none; cursor:pointer; transition:all .15s; }
+    .p-btn-p { background:var(--primary); color:white; box-shadow:0 8px 20px rgba(0,0,0,0.1); }
+    .p-btn-p:hover { opacity:0.9; transform:translateY(-1px); }
     .p-btn-g { background:var(--card); color:var(--fg); border:1px solid var(--border); }
     .p-btn-g:hover { background:var(--muted); }
-    .p-btns { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+    .p-btns { display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
 
     /* BADGE */
-    .p-badge { display:inline-flex; align-items:center; gap:6px; background:rgba(184,115,51,.1); border:1px solid rgba(184,115,51,.25); color:var(--primary); padding:5px 14px; border-radius:100px; font-size:12px; font-weight:600; margin-bottom:20px; }
+    .p-badge { display:inline-flex; align-items:center; gap:6px; background:rgba(184,115,51,.1); border:1px solid rgba(184,115,51,.25); color:var(--primary); padding:6px 16px; border-radius:100px; font-size:12px; font-weight:600; margin-bottom:24px; }
     
-    /* FEATURES */
-    .p-feat-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:40px; }
-    .p-feat { background:var(--card); border:1px solid var(--border); border-radius:var(--r); padding:20px; transition:box-shadow .2s; }
-    .p-feat:hover { box-shadow:0 4px 20px rgba(0,0,0,.07); }
-    .p-feat-icon { width:36px; height:36px; border-radius:9px; display:flex; align-items:center; justify-content:center; margin-bottom:12px; font-size:15px; background:rgba(184,115,51,.1); color:var(--primary); }
-    .p-feat-name { font-size:13px; font-weight:600; color:var(--fg); margin-bottom:5px; }
-    .p-feat-desc { font-size:11px; color:var(--muted-fg); line-height:1.55; }
+    /* SPECIFIC LAYOUTS */
+    
+    /* SaaS */
+    .h-saas { position:relative; overflow:hidden; text-align:center; padding-top:120px; padding-bottom:100px; }
+    .h-saas-bg { position:absolute; inset:0; z-index:0; background:radial-gradient(ellipse 80% 60% at 50% -10%, var(--primary), transparent); opacity:0.1; pointer-events:none; }
+    .term-box { margin:60px auto 0; max-width:640px; border-radius:16px; border:1px solid var(--border); background:var(--card); text-align:left; overflow:hidden; box-shadow:0 20px 40px rgba(0,0,0,0.1); }
+    .term-bar { display:flex; gap:6px; padding:12px 16px; background:var(--muted); border-bottom:1px solid var(--border); }
+    .term-dot { width:12px; height:12px; border-radius:50%; }
+    .term-body { padding:24px; font-family:var(--ff-mono); font-size:13px; line-height:2; color:var(--muted-fg); }
 
-    /* HERO STYLES - specialized per template */
-    .h-saas { text-align:center; padding:100px 20px; }
-    .h-portfolio { text-align:left; padding:80px 20px; display:flex; align-items:center; justify-content:space-between;}
-    .h-portfolio .txt { max-width:500px; }
-    .h-agency { text-align:center; padding:80px 20px; }
-    .h-ecomm { display:flex; padding:60px 20px; gap:40px; align-items:center; }
-    .h-ecomm-img { flex:1; height:300px; background:var(--muted); border-radius:var(--r-xl); }
-    .h-content { max-width:700px; margin:0 auto; padding:80px 20px; }
-    .h-content-meta { display:flex; gap:10px; font-size:12px; color:var(--muted-fg); margin-bottom:16px; }
+    /* Portfolio */
+    .h-port { padding-top:100px; padding-bottom:60px; }
+    .port-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:24px; margin-top:40px; }
+    .port-card { display:block; border-radius:16px; border:1px solid var(--border); background:var(--card); overflow:hidden; text-decoration:none; transition:box-shadow .2s; }
+    .port-card:hover { box-shadow:0 12px 30px rgba(0,0,0,0.08); }
+    .port-img { aspect-ratio:16/10; background:var(--muted); display:flex; align-items:center; justify-content:center; font-family:var(--ff-display); font-size:48px; color:var(--muted-fg); opacity:0.3; }
+    .port-info { padding:20px; }
+    .port-title { font-size:16px; font-weight:600; color:var(--fg); margin-bottom:4px; }
+    .port-desc { font-size:13px; color:var(--muted-fg); }
+
+    /* Agency */
+    .h-agency { text-align:center; padding-top:120px; padding-bottom:80px; }
+    .hw-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:40px; }
+    .hw-card { border-radius:16px; border:1px solid var(--border); background:var(--card); padding:24px; text-align:left; }
+    .hw-num { display:inline-flex; width:36px; height:36px; border-radius:8px; align-items:center; justify-content:center; background:rgba(184,115,51,.1); color:var(--primary); font-weight:700; margin-bottom:16px; }
+
+    /* E-commerce */
+    .h-ecomm { display:flex; align-items:center; gap:60px; padding-top:80px; }
+    .ec-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:60px; }
+    .ec-card { background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; padding-bottom:16px; }
+    .ec-img { aspect-ratio:1; background:var(--muted); }
+    .ec-price { font-weight:600; color:var(--fg); margin-top:8px; }
 
   </style>
 </head>
@@ -188,6 +227,10 @@
         <div class="panel-fname">config.ts</div>
       </div>
       
+      <div class="cfg-notice">
+        <strong>Note:</strong> These layouts mirror the real components you get with Launchpad. The data shown is mocked for illustration purposes.
+      </div>
+
       <div class="cfg-scroll">
         
         <div>
@@ -233,8 +276,21 @@
             <div class="sw" data-color="#10b981" style="background:#10b981"></div>
             <div class="sw" data-color="#8b5cf6" style="background:#8b5cf6"></div>
             <div class="sw" data-color="#f43f5e" style="background:#f43f5e"></div>
-            <div class="sw" data-color="#18181b" style="background:#18181b"></div>
+            <div class="sw" data-color="#eab308" style="background:#eab308"></div>
           </div>
+        </div>
+
+        <div>
+          <div class="cfg-label">Appearance</div>
+          <label class="tog-row">
+            <div>
+              <div class="tog-name">Dark Mode</div>
+            </div>
+            <div class="tog">
+              <input type="checkbox" id="dark-mode" checked />
+              <div class="tog-track"></div>
+            </div>
+          </label>
         </div>
 
       </div>
@@ -250,7 +306,7 @@
       </div>
       <div class="prev-wrap">
         <div class="prev-scroll">
-          <div class="prev-root" id="preview-root">
+          <div class="prev-root theme-dark" id="preview-root">
             <!-- Dynamic Content Injected Here -->
           </div>
         </div>
@@ -262,7 +318,8 @@
     const state = {
       template: 'saas',
       brand: 'Acme Corp',
-      color: '#b87333'
+      color: '#b87333',
+      dark: true
     };
 
     const templates = {
@@ -282,38 +339,29 @@
           </div>
         </div>
         <div class="p-sec h-saas">
-          <div class="p-in-n">
-            <div class="p-badge">🚀 Launch Faster Today</div>
-            <h1 class="p-h1">Build your SaaS in a weekend, not months.</h1>
+          <div class="h-saas-bg"></div>
+          <div class="p-in-n" style="position:relative; z-index:1;">
+            <div class="p-badge">✨ Launchpad Tagline</div>
+            <h1 class="p-h1">Ship your product, <span style="font-style:italic; color:var(--primary)">not your plumbing</span></h1>
             <p class="p-lead">The ultimate boilerplate with authentication, database, billing, and email pre-configured. Start building your product immediately.</p>
             <div class="p-btns" style="justify-content:center">
-              <a href="#" class="p-btn p-btn-p">Start Free Trial</a>
-              <a href="#" class="p-btn p-btn-g">View Documentation</a>
+              <a href="#" class="p-btn p-btn-p">Start building for free</a>
+              <a href="#" class="p-btn p-btn-g">See what's included</a>
             </div>
           </div>
-        </div>
-        <div class="p-sec p-muted">
-          <div class="p-in">
-            <div class="p-center">
-              <h2 class="p-h2">Everything you need</h2>
-              <p class="p-sub">Stop reinventing the wheel and focus on your core business logic.</p>
+          <div class="term-box" style="position:relative; z-index:1;">
+            <div class="term-bar">
+              <div class="term-dot" style="background:#ed6a5e"></div>
+              <div class="term-dot" style="background:#f4bf4f"></div>
+              <div class="term-dot" style="background:#61c554"></div>
             </div>
-            <div class="p-feat-grid">
-              <div class="p-feat">
-                <div class="p-feat-icon">🔐</div>
-                <div class="p-feat-name">Authentication</div>
-                <div class="p-feat-desc">Secure email and social login flows out of the box.</div>
-              </div>
-              <div class="p-feat">
-                <div class="p-feat-icon">💳</div>
-                <div class="p-feat-name">Billing</div>
-                <div class="p-feat-desc">Stripe integration for subscriptions and one-time payments.</div>
-              </div>
-              <div class="p-feat">
-                <div class="p-feat-icon">🗄️</div>
-                <div class="p-feat-name">Database</div>
-                <div class="p-feat-desc">Drizzle ORM configured with robust schema setups.</div>
-              </div>
+            <div class="term-body">
+              <div><span style="color:var(--primary)">$</span> <span style="color:var(--fg)">npm install</span></div>
+              <div>✓ Auth, billing, and AI wired up...</div>
+              <div>✓ Configuring your dashboard...</div>
+              <div style="color:#22c55e">✓ Ready! Edit site-config.ts to make it yours.</div>
+              <div style="margin-top:16px;"><span style="color:var(--primary)">$</span> <span style="color:var(--fg)">npm run dev</span></div>
+              <div style="color:#22c55e">▶ Local: http://localhost:3000</div>
             </div>
           </div>
         </div>
@@ -331,14 +379,33 @@
             </div>
           </div>
         </div>
-        <div class="p-sec h-portfolio p-in">
-          <div class="txt">
+        <div class="p-sec h-port">
+          <div class="p-in">
             <div class="p-eyebrow">Digital Designer</div>
-            <h1 class="p-h1">Crafting digital experiences that matter.</h1>
-            <p class="p-lead">I am a multidisciplinary designer focusing on UI/UX and motion graphics, helping brands tell their stories.</p>
-            <a href="#" class="p-btn p-btn-p">View My Work</a>
+            <h1 class="p-h1" style="max-width:800px">Crafting digital experiences that matter.</h1>
+            <p class="p-lead" style="max-width:600px">I am a multidisciplinary designer focusing on UI/UX and motion graphics, helping brands tell their stories.</p>
+            <div class="p-btns">
+              <a href="#" class="p-btn p-btn-p">View my work</a>
+              <a href="#" class="p-btn p-btn-g">Get in touch</a>
+            </div>
+            
+            <div class="port-grid">
+              <a href="#" class="port-card">
+                <div class="port-img">A</div>
+                <div class="port-info">
+                  <div class="port-title">Acme Rebrand</div>
+                  <div class="port-desc">A complete visual identity overhaul for a leading tech firm.</div>
+                </div>
+              </a>
+              <a href="#" class="port-card">
+                <div class="port-img">O</div>
+                <div class="port-info">
+                  <div class="port-title">Orbit Mobile App</div>
+                  <div class="port-desc">UI/UX design for a personal finance tracking application.</div>
+                </div>
+              </a>
+            </div>
           </div>
-          <div style="width:300px; height:400px; background:var(--border); border-radius:var(--r-xl);"></div>
         </div>
       `,
       agency: `
@@ -359,7 +426,29 @@
           <h1 class="p-h1">We scale ambitious brands to the moon.</h1>
           <p class="p-lead">A full-service digital agency specializing in conversion rate optimization and performance marketing.</p>
           <div class="p-btns" style="justify-content:center">
-            <a href="#" class="p-btn p-btn-p">Get a Proposal</a>
+            <a href="#" class="p-btn p-btn-p">Start a project</a>
+          </div>
+        </div>
+        <div style="background:var(--muted); padding:80px 24px;">
+          <div class="p-in">
+            <h2 class="p-h2" style="text-align:center">How we work</h2>
+            <div class="hw-grid">
+              <div class="hw-card">
+                <div class="hw-num">1</div>
+                <div class="port-title">Strategy</div>
+                <div class="port-desc">We start with your goals, not our template — a plan built around what actually moves your business.</div>
+              </div>
+              <div class="hw-card">
+                <div class="hw-num">2</div>
+                <div class="port-title">Design</div>
+                <div class="port-desc">Interfaces that look considered, not default. Every screen earns its place.</div>
+              </div>
+              <div class="hw-card">
+                <div class="hw-num">3</div>
+                <div class="port-title">Build</div>
+                <div class="port-desc">Production-grade code, shipped fast, maintained properly.</div>
+              </div>
+            </div>
           </div>
         </div>
       `,
@@ -377,18 +466,44 @@
             <button class="p-cta" style="background:var(--card); color:var(--fg); border:1px solid var(--border)">🛒 Cart (0)</button>
           </div>
         </div>
-        <div class="p-sec h-ecomm p-in">
-          <div style="flex:1">
-            <div class="p-eyebrow">New Arrival</div>
-            <h1 class="p-h1">The Fall Collection is here.</h1>
-            <p class="p-lead">Discover our latest premium essentials crafted for comfort and style.</p>
-            <a href="#" class="p-btn p-btn-p">Shop Now</a>
+        <div class="p-sec p-in">
+          <div class="h-ecomm">
+            <div style="flex:1">
+              <div class="p-eyebrow">New Arrival</div>
+              <h1 class="p-h1">The Fall Collection is here.</h1>
+              <p class="p-lead">Discover our latest premium essentials crafted for comfort and style.</p>
+              <a href="#" class="p-btn p-btn-p">Shop Now</a>
+            </div>
+            <div style="flex:1; aspect-ratio:4/3; background:var(--muted); border-radius:var(--r-xl);"></div>
           </div>
-          <div class="h-ecomm-img"></div>
+          
+          <div class="ec-grid">
+            <div class="ec-card">
+              <div class="ec-img"></div>
+              <div style="padding:16px">
+                <div>Everyday Tee</div>
+                <div class="ec-price">$35.00</div>
+              </div>
+            </div>
+            <div class="ec-card">
+              <div class="ec-img"></div>
+              <div style="padding:16px">
+                <div>Canvas Tote</div>
+                <div class="ec-price">$45.00</div>
+              </div>
+            </div>
+            <div class="ec-card">
+              <div class="ec-img"></div>
+              <div style="padding:16px">
+                <div>Minimalist Watch</div>
+                <div class="ec-price">$120.00</div>
+              </div>
+            </div>
+          </div>
         </div>
       `,
       content: `
-        <div class="p-nav" style="border:none; background:transparent">
+        <div class="p-nav" style="border-bottom:none; background:transparent">
           <div class="p-nav-in">
             <a href="#" class="p-brand">
               <div class="p-brand-name">{{brand}} Blog</div>
@@ -400,16 +515,19 @@
             </div>
           </div>
         </div>
-        <div class="p-sec h-content">
-          <div class="h-content-meta">
-            <span>By Jane Doe</span>
+        <div class="p-sec p-in-n">
+          <div style="display:flex; gap:12px; font-size:13px; color:var(--muted-fg); margin-bottom:20px;">
+            <span style="color:var(--primary); font-weight:600">Technology</span>
             <span>•</span>
             <span>Oct 24, 2026</span>
           </div>
-          <h1 class="p-h1" style="font-size:42px;">The future of web development is composable.</h1>
+          <h1 class="p-h1" style="font-size:48px;">The future of web development is composable.</h1>
           <p class="p-lead">An in-depth look at how component-driven architectures are reshaping the way we build the internet.</p>
-          <div style="width:100%; height:300px; background:var(--muted); border-radius:var(--r); margin:30px 0;"></div>
-          <p class="p-sub" style="font-size:16px; line-height:1.8">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+          <div style="width:100%; aspect-ratio:2/1; background:var(--muted); border-radius:16px; margin:40px 0;"></div>
+          <div style="font-size:17px; line-height:1.8; color:var(--muted-fg);">
+            <p style="margin-bottom:24px;">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+            <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+          </div>
         </div>
       `,
       marketing: `
@@ -425,14 +543,15 @@
             <button class="p-cta">Request Demo</button>
           </div>
         </div>
-        <div class="p-sec h-saas" style="padding:140px 20px;">
+        <div class="p-sec h-saas" style="padding-top:160px; padding-bottom:160px;">
           <div class="p-in-n">
             <h1 class="p-h1">Grow your audience. Own your data.</h1>
             <p class="p-lead">The all-in-one marketing platform for creators who want to turn their passion into a sustainable business.</p>
-            <div style="display:flex; gap:10px; max-width:400px; margin:0 auto;">
-              <input type="email" placeholder="Enter your email" style="flex:1; padding:12px 16px; border-radius:8px; border:1px solid var(--border); font-family:var(--ff-sans);" />
+            <div style="display:flex; gap:12px; max-width:440px; margin:0 auto;">
+              <input type="email" placeholder="Enter your email" style="flex:1; padding:14px 20px; border-radius:12px; border:1px solid var(--border); background:var(--bg); color:var(--fg); font-family:var(--ff-sans); font-size:15px; outline:none;" />
               <button class="p-btn p-btn-p">Subscribe</button>
             </div>
+            <p style="margin-top:16px; font-size:13px; color:var(--muted-fg);">Join 10,000+ creators building with us.</p>
           </div>
         </div>
       `
@@ -441,6 +560,15 @@
     function renderPreview() {
       const root = document.getElementById('preview-root');
       
+      // Update theme mode
+      if (state.dark) {
+        root.classList.add('theme-dark');
+        root.classList.remove('theme-light');
+      } else {
+        root.classList.add('theme-light');
+        root.classList.remove('theme-dark');
+      }
+
       // Update CSS variables
       root.style.setProperty('--primary', state.color);
       
@@ -451,8 +579,7 @@
       const b = parseInt(hex.substring(4, 6), 16);
       
       const badgeStyles = `
-        .p-badge { background: rgba(${r}, ${g}, ${b}, 0.1) !important; border: 1px solid rgba(${r}, ${g}, ${b}, 0.25) !important; color: var(--primary) !important; }
-        .p-feat-icon { background: rgba(${r}, ${g}, ${b}, 0.1) !important; color: var(--primary) !important; }
+        .p-badge, .hw-num { background: rgba(${r}, ${g}, ${b}, 0.1) !important; border: 1px solid rgba(${r}, ${g}, ${b}, 0.25) !important; color: var(--primary) !important; }
       `;
       
       // Get template and inject values
@@ -492,6 +619,11 @@
         state.color = e.currentTarget.dataset.color;
         renderPreview();
       });
+    });
+
+    document.getElementById('dark-mode').addEventListener('change', (e) => {
+      state.dark = e.target.checked;
+      renderPreview();
     });
 
     // Initial Render
