@@ -132,73 +132,87 @@
       font-family: var(--ff-sans);
     }
 
-    /* SHARED COMPONENTS */
+    /* NAV */
     .p-nav { position:sticky; top:0; z-index:50; border-bottom:1px solid var(--border); background:var(--bg); opacity:0.95; backdrop-filter:blur(12px); }
-    .p-nav-in { max-width:1000px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; padding:16px 24px; }
-    .p-brand { display:flex; align-items:center; gap:8px; font-weight:600; color:var(--fg); text-decoration:none; font-size:16px; }
-    .p-brand-icon { width:28px; height:28px; border-radius:6px; display:flex; align-items:center; justify-content:center; flex-shrink:0; color:white; font-size:12px; background:var(--primary); }
+    .p-nav-in { max-width:1152px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; padding:16px 24px; }
+    .p-brand { display:flex; align-items:center; gap:8px; font-weight:600; color:var(--fg); text-decoration:none; font-size:18px; }
+    .p-brand-icon { width:32px; height:32px; border-radius:8px; display:flex; align-items:center; justify-content:center; flex-shrink:0; color:white; font-size:14px; background:var(--primary); }
     .p-brand-name { font-family:var(--ff-display); }
-    .p-nav-links { display:flex; align-items:center; gap:28px; }
+    .p-nav-links { display:flex; align-items:center; gap:32px; }
     .p-nav-link { font-size:14px; font-weight:500; color:var(--muted-fg); text-decoration:none; transition:color .15s; }
     .p-nav-link:hover { color:var(--fg); }
-    .p-cta { padding:10px 18px; border-radius:10px; font-size:13px; font-weight:600; text-decoration:none; border:none; cursor:pointer; font-family:var(--ff-sans); color:white; background:var(--primary); transition:opacity .15s; }
-    .p-cta:hover { opacity:0.9; }
+    
+    .p-nav-actions { display:flex; align-items:center; gap:12px; }
+    .p-theme-toggle { display:flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:8px; background:transparent; border:none; color:var(--muted-fg); cursor:pointer; }
+    .p-btn-sm { padding:8px 16px; border-radius:8px; font-size:14px; font-weight:600; text-decoration:none; border:none; cursor:pointer; font-family:var(--ff-sans); transition:opacity .15s; }
+    .p-btn-p { background:var(--primary); color:white; }
+    .p-btn-p:hover { opacity:0.9; }
+    .p-btn-ghost { background:transparent; color:var(--muted-fg); }
+    .p-btn-ghost:hover { color:var(--fg); }
 
     /* LAYOUT UTILS */
-    .p-sec { padding:80px 24px; }
-    .p-in { max-width:1000px; margin:0 auto; }
-    .p-in-n { max-width:760px; margin:0 auto; }
+    .p-sec { padding:112px 24px; }
+    .p-in { max-width:1152px; margin:0 auto; }
+    .p-in-m { max-width:896px; margin:0 auto; }
+    .p-in-s { max-width:768px; margin:0 auto; }
+    .p-in-xs { max-width:672px; margin:0 auto; }
     
     /* TYPOGRAPHY */
-    .p-eyebrow { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; margin-bottom:16px; color:var(--primary); }
-    .p-h1 { font-family:var(--ff-display); font-size:56px; font-weight:800; line-height:1.1; letter-spacing:-.01em; color:var(--fg); margin-bottom:24px; }
+    .p-eyebrow { font-size:14px; font-weight:600; text-transform:uppercase; letter-spacing:.1em; margin-bottom:16px; color:var(--primary); }
+    .p-h1 { font-family:var(--ff-display); font-size:60px; font-weight:700; line-height:1.1; letter-spacing:-.01em; color:var(--fg); margin-bottom:24px; }
+    .p-h1.sm { font-size:48px; }
     .p-h2 { font-family:var(--ff-display); font-size:36px; font-weight:700; line-height:1.2; color:var(--fg); margin-bottom:16px; }
     .p-lead { font-size:18px; color:var(--muted-fg); line-height:1.7; margin-bottom:32px; }
 
     /* BUTTONS */
-    .p-btn { display:inline-flex; align-items:center; gap:8px; padding:14px 28px; border-radius:12px; font-size:15px; font-weight:600; font-family:var(--ff-sans); text-decoration:none; border:none; cursor:pointer; transition:all .15s; }
-    .p-btn-p { background:var(--primary); color:white; box-shadow:0 8px 20px rgba(0,0,0,0.1); }
-    .p-btn-p:hover { opacity:0.9; transform:translateY(-1px); }
-    .p-btn-g { background:var(--card); color:var(--fg); border:1px solid var(--border); }
-    .p-btn-g:hover { background:var(--muted); }
+    .p-btn { display:inline-flex; align-items:center; gap:8px; padding:16px 32px; border-radius:12px; font-size:16px; font-weight:600; font-family:var(--ff-sans); text-decoration:none; border:none; cursor:pointer; transition:all .15s; }
+    .p-btn-outline { background:var(--card); color:var(--fg); border:1px solid var(--border); }
+    .p-btn-outline:hover { background:var(--muted); }
     .p-btns { display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
 
     /* BADGE */
-    .p-badge { display:inline-flex; align-items:center; gap:6px; background:rgba(184,115,51,.1); border:1px solid rgba(184,115,51,.25); color:var(--primary); padding:6px 16px; border-radius:100px; font-size:12px; font-weight:600; margin-bottom:24px; }
-    
-    /* SPECIFIC LAYOUTS */
+    .p-badge { display:inline-flex; align-items:center; gap:6px; background:rgba(184,115,51,.1); border:1px solid rgba(184,115,51,.3); color:var(--primary); padding:6px 16px; border-radius:100px; font-size:12px; font-weight:600; margin-bottom:24px; }
     
     /* SaaS */
-    .h-saas { position:relative; overflow:hidden; text-align:center; padding-top:120px; padding-bottom:100px; }
-    .h-saas-bg { position:absolute; inset:0; z-index:0; background:radial-gradient(ellipse 80% 60% at 50% -10%, var(--primary), transparent); opacity:0.1; pointer-events:none; }
-    .term-box { margin:60px auto 0; max-width:640px; border-radius:16px; border:1px solid var(--border); background:var(--card); text-align:left; overflow:hidden; box-shadow:0 20px 40px rgba(0,0,0,0.1); }
-    .term-bar { display:flex; gap:6px; padding:12px 16px; background:var(--muted); border-bottom:1px solid var(--border); }
+    .h-saas { position:relative; overflow:hidden; text-align:center; padding-top:144px; padding-bottom:96px; }
+    .h-saas-bg { position:absolute; inset:0; z-index:0; background:radial-gradient(ellipse 80% 60% at 50% -10%, var(--primary), transparent); opacity:0.14; pointer-events:none; }
+    .term-box { margin:80px auto 0; max-width:768px; border-radius:16px; border:1px solid var(--border); background:var(--card); text-align:left; overflow:hidden; box-shadow:0 25px 50px -12px rgba(0,0,0,0.25); }
+    .term-bar { display:flex; gap:8px; padding:12px 16px; background:var(--muted); border-bottom:1px solid var(--border); }
     .term-dot { width:12px; height:12px; border-radius:50%; }
-    .term-body { padding:24px; font-family:var(--ff-mono); font-size:13px; line-height:2; color:var(--muted-fg); }
+    .term-body { padding:24px; font-family:var(--ff-mono); font-size:14px; line-height:2; color:var(--muted-fg); }
 
     /* Portfolio */
-    .h-port { padding-top:100px; padding-bottom:60px; }
-    .port-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:24px; margin-top:40px; }
+    .port-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:24px; }
     .port-card { display:block; border-radius:16px; border:1px solid var(--border); background:var(--card); overflow:hidden; text-decoration:none; transition:box-shadow .2s; }
-    .port-card:hover { box-shadow:0 12px 30px rgba(0,0,0,0.08); }
-    .port-img { aspect-ratio:16/10; background:var(--muted); display:flex; align-items:center; justify-content:center; font-family:var(--ff-display); font-size:48px; color:var(--muted-fg); opacity:0.3; }
+    .port-card:hover { box-shadow:0 10px 25px rgba(0,0,0,0.1); }
+    .port-img { aspect-ratio:16/10; background:var(--muted); display:flex; align-items:center; justify-content:center; font-family:var(--ff-display); font-size:48px; font-weight:bold; color:var(--muted-fg); opacity:0.3; transition:transform 0.5s; }
+    .port-card:hover .port-img { transform:scale(1.05); }
     .port-info { padding:20px; }
     .port-title { font-size:16px; font-weight:600; color:var(--fg); margin-bottom:4px; }
-    .port-desc { font-size:13px; color:var(--muted-fg); }
+    .port-desc { font-size:14px; color:var(--muted-fg); }
 
     /* Agency */
-    .h-agency { text-align:center; padding-top:120px; padding-bottom:80px; }
-    .hw-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:40px; }
+    .hw-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
     .hw-card { border-radius:16px; border:1px solid var(--border); background:var(--card); padding:24px; text-align:left; }
-    .hw-num { display:inline-flex; width:36px; height:36px; border-radius:8px; align-items:center; justify-content:center; background:rgba(184,115,51,.1); color:var(--primary); font-weight:700; margin-bottom:16px; }
+    .hw-num { display:inline-flex; width:36px; height:36px; border-radius:8px; align-items:center; justify-content:center; background:rgba(184,115,51,.1); color:var(--primary); font-weight:700; font-size:14px; margin-bottom:16px; }
 
     /* E-commerce */
-    .h-ecomm { display:flex; align-items:center; gap:60px; padding-top:80px; }
-    .ec-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:60px; }
-    .ec-card { background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; padding-bottom:16px; }
-    .ec-img { aspect-ratio:1; background:var(--muted); }
-    .ec-price { font-weight:600; color:var(--fg); margin-top:8px; }
+    .ec-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:24px; }
+    @media(min-width: 1024px){ .ec-grid { grid-template-columns:repeat(4,1fr); } }
+    .ec-card { display:block; text-decoration:none; background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; padding-bottom:16px; transition:box-shadow .2s; }
+    .ec-card:hover { box-shadow:0 10px 25px rgba(0,0,0,0.1); }
+    .ec-img { aspect-ratio:1; background:var(--muted); display:flex; align-items:center; justify-content:center; font-family:var(--ff-display); font-size:48px; font-weight:bold; color:var(--muted-fg); opacity:0.3; transition:transform 0.5s; }
+    .ec-card:hover .ec-img { transform:scale(1.05); }
+    .ec-price { font-weight:700; color:var(--primary); font-size:14px; margin-top:4px; }
 
+    /* Content */
+    .post-card { display:flex; gap:20px; border-radius:16px; border:1px solid var(--border); background:var(--card); padding:20px; text-decoration:none; transition:box-shadow .2s; }
+    .post-card:hover { box-shadow:0 10px 25px rgba(0,0,0,0.1); }
+    .post-img { width:128px; height:96px; flex-shrink:0; border-radius:8px; background:var(--muted); display:flex; align-items:center; justify-content:center; color:var(--muted-fg); opacity:0.3; }
+    .post-title { font-size:16px; font-weight:600; color:var(--fg); margin-bottom:6px; transition:color .15s; }
+    .post-card:hover .post-title { color:var(--primary); }
+    .post-exc { font-size:14px; color:var(--muted-fg); margin-bottom:8px; }
+    .post-date { font-size:12px; color:var(--muted-fg); }
   </style>
 </head>
 <body>
@@ -322,38 +336,100 @@
       dark: true
     };
 
-    const templates = {
-      saas: `
+    function getNavHtml(type) {
+      let navLinks = '';
+      let actions = '';
+      
+      const themeBtn = '<button class="p-theme-toggle">☀️</button>';
+      
+      if (type === 'saas' || type === 'marketing') {
+        navLinks = `
+          <a href="#" class="p-nav-link">Features</a>
+          <a href="#" class="p-nav-link">Pricing</a>
+          <a href="#" class="p-nav-link">Docs</a>
+        `;
+        actions = `
+          <a href="#" class="p-btn-ghost p-btn-sm">Sign in</a>
+          <a href="#" class="p-btn-p p-btn-sm">Get started</a>
+        `;
+      } else if (type === 'portfolio') {
+        navLinks = `
+          <a href="#" class="p-nav-link">Work</a>
+          <a href="#" class="p-nav-link">About</a>
+          <a href="#" class="p-nav-link">Contact</a>
+        `;
+        actions = `
+          <a href="#" class="p-btn-p p-btn-sm">Get in touch</a>
+        `;
+      } else if (type === 'agency') {
+        navLinks = `
+          <a href="#" class="p-nav-link">Services</a>
+          <a href="#" class="p-nav-link">Case Studies</a>
+        `;
+        actions = `
+          <a href="#" class="p-btn-p p-btn-sm">Get in touch</a>
+        `;
+      } else if (type === 'ecommerce') {
+        navLinks = `
+          <a href="#" class="p-nav-link">Men</a>
+          <a href="#" class="p-nav-link">Women</a>
+          <a href="#" class="p-nav-link">Accessories</a>
+        `;
+        actions = `
+          <a href="#" class="p-btn-ghost p-btn-sm">Cart</a>
+          <a href="#" class="p-btn-ghost p-btn-sm">Sign in</a>
+          <a href="#" class="p-btn-p p-btn-sm">Get started</a>
+        `;
+      } else if (type === 'content') {
+        navLinks = `
+          <a href="#" class="p-nav-link">Tech</a>
+          <a href="#" class="p-nav-link">Design</a>
+          <a href="#" class="p-nav-link">Business</a>
+        `;
+        actions = `
+          <a href="#" class="p-btn-p p-btn-sm">Get in touch</a>
+        `;
+      }
+
+      return `
         <div class="p-nav">
           <div class="p-nav-in">
             <a href="#" class="p-brand">
               <div class="p-brand-icon">✨</div>
               <div class="p-brand-name">{{brand}}</div>
             </a>
-            <div class="p-nav-links">
-              <a href="#" class="p-nav-link">Features</a>
-              <a href="#" class="p-nav-link">Pricing</a>
-              <a href="#" class="p-nav-link">Docs</a>
+            <div class="p-nav-links" style="display:flex">
+              ${navLinks}
             </div>
-            <button class="p-cta">Get Started</button>
+            <div class="p-nav-actions">
+              ${themeBtn}
+              ${actions}
+            </div>
           </div>
         </div>
+      `;
+    }
+
+    const templates = {
+      saas: `
+        ${getNavHtml('saas')}
         <div class="p-sec h-saas">
           <div class="h-saas-bg"></div>
-          <div class="p-in-n" style="position:relative; z-index:1;">
+          <div class="p-in-m" style="position:relative; z-index:1;">
             <div class="p-badge">✨ Launchpad Tagline</div>
             <h1 class="p-h1">Ship your product, <span style="font-style:italic; color:var(--primary)">not your plumbing</span></h1>
             <p class="p-lead">The ultimate boilerplate with authentication, database, billing, and email pre-configured. Start building your product immediately.</p>
             <div class="p-btns" style="justify-content:center">
               <a href="#" class="p-btn p-btn-p">Start building for free</a>
-              <a href="#" class="p-btn p-btn-g">See what's included</a>
+              <a href="#" class="p-btn p-btn-outline">See what's included</a>
             </div>
           </div>
           <div class="term-box" style="position:relative; z-index:1;">
             <div class="term-bar">
-              <div class="term-dot" style="background:#ed6a5e"></div>
-              <div class="term-dot" style="background:#f4bf4f"></div>
-              <div class="term-dot" style="background:#61c554"></div>
+              <div class="term-dot" style="background:#ef4444"></div>
+              <div class="term-dot" style="background:#eab308"></div>
+              <div class="term-dot" style="background:#22c55e"></div>
+              <div style="margin-left:8px; font-family:var(--ff-mono); font-size:12px; color:var(--muted-fg)">terminal</div>
             </div>
             <div class="term-body">
               <div><span style="color:var(--primary)">$</span> <span style="color:var(--fg)">npm install</span></div>
@@ -367,28 +443,22 @@
         </div>
       `,
       portfolio: `
-        <div class="p-nav">
-          <div class="p-nav-in">
-            <a href="#" class="p-brand">
-              <div class="p-brand-name">{{brand}}</div>
-            </a>
-            <div class="p-nav-links">
-              <a href="#" class="p-nav-link">Work</a>
-              <a href="#" class="p-nav-link">About</a>
-              <a href="#" class="p-nav-link">Contact</a>
+        ${getNavHtml('portfolio')}
+        <div class="p-sec">
+          <div class="p-in-m" style="text-align:center;">
+            <div class="p-eyebrow">Digital Designer</div>
+            <h1 class="p-h1">{{brand}}</h1>
+            <p class="p-lead" style="max-width:600px; margin:0 auto 32px auto;">I am a multidisciplinary designer focusing on UI/UX and motion graphics, helping brands tell their stories.</p>
+            <div class="p-btns" style="justify-content:center">
+              <a href="#" class="p-btn p-btn-p">View my work</a>
+              <a href="#" class="p-btn p-btn-outline">Get in touch</a>
             </div>
           </div>
         </div>
-        <div class="p-sec h-port">
+        
+        <div class="p-sec" style="padding-top:0">
           <div class="p-in">
-            <div class="p-eyebrow">Digital Designer</div>
-            <h1 class="p-h1" style="max-width:800px">Crafting digital experiences that matter.</h1>
-            <p class="p-lead" style="max-width:600px">I am a multidisciplinary designer focusing on UI/UX and motion graphics, helping brands tell their stories.</p>
-            <div class="p-btns">
-              <a href="#" class="p-btn p-btn-p">View my work</a>
-              <a href="#" class="p-btn p-btn-g">Get in touch</a>
-            </div>
-            
+            <h2 class="p-h2" style="font-size:24px; margin-bottom:40px;">Selected work</h2>
             <div class="port-grid">
               <a href="#" class="port-card">
                 <div class="port-img">A</div>
@@ -409,29 +479,19 @@
         </div>
       `,
       agency: `
-        <div class="p-nav">
-          <div class="p-nav-in">
-            <a href="#" class="p-brand">
-              <div class="p-brand-icon" style="border-radius:50%">🏢</div>
-              <div class="p-brand-name">{{brand}}</div>
-            </a>
-            <div class="p-nav-links">
-              <a href="#" class="p-nav-link">Services</a>
-              <a href="#" class="p-nav-link">Case Studies</a>
+        ${getNavHtml('agency')}
+        <div class="p-sec" style="text-align:center;">
+          <div class="p-in-s">
+            <h1 class="p-h1">We scale ambitious brands to the moon.</h1>
+            <p class="p-lead">A full-service digital agency specializing in conversion rate optimization and performance marketing.</p>
+            <div class="p-btns" style="justify-content:center">
+              <a href="#" class="p-btn p-btn-p">Start a project</a>
             </div>
-            <button class="p-cta">Book a Call</button>
           </div>
         </div>
-        <div class="p-sec h-agency p-in-n">
-          <h1 class="p-h1">We scale ambitious brands to the moon.</h1>
-          <p class="p-lead">A full-service digital agency specializing in conversion rate optimization and performance marketing.</p>
-          <div class="p-btns" style="justify-content:center">
-            <a href="#" class="p-btn p-btn-p">Start a project</a>
-          </div>
-        </div>
-        <div style="background:var(--muted); padding:80px 24px;">
+        <div class="p-sec" style="background:var(--muted); padding-top:80px; padding-bottom:80px;">
           <div class="p-in">
-            <h2 class="p-h2" style="text-align:center">How we work</h2>
+            <h2 class="p-h2" style="font-size:24px; text-align:center; margin-bottom:40px;">How we work</h2>
             <div class="hw-grid">
               <div class="hw-card">
                 <div class="hw-num">1</div>
@@ -451,105 +511,128 @@
             </div>
           </div>
         </div>
-      `,
-      ecommerce: `
-        <div class="p-nav">
-          <div class="p-nav-in">
-            <a href="#" class="p-brand">
-              <div class="p-brand-name">{{brand}} Store</div>
-            </a>
-            <div class="p-nav-links">
-              <a href="#" class="p-nav-link">Men</a>
-              <a href="#" class="p-nav-link">Women</a>
-              <a href="#" class="p-nav-link">Accessories</a>
+        <div class="p-sec">
+          <div class="p-in">
+            <h2 class="p-h2" style="font-size:24px; margin-bottom:40px;">Case studies</h2>
+            <div class="port-grid" style="grid-template-columns:repeat(3,1fr)">
+              <a href="#" class="port-card">
+                <div class="port-img" style="aspect-ratio:4/3">C</div>
+                <div class="port-info">
+                  <div class="port-title">CloudTech Migration</div>
+                  <div class="port-desc">Enterprise system overhaul.</div>
+                </div>
+              </a>
+              <a href="#" class="port-card">
+                <div class="port-img" style="aspect-ratio:4/3">F</div>
+                <div class="port-info">
+                  <div class="port-title">FinApp Redesign</div>
+                  <div class="port-desc">Modernizing legacy banking.</div>
+                </div>
+              </a>
+              <a href="#" class="port-card">
+                <div class="port-img" style="aspect-ratio:4/3">S</div>
+                <div class="port-info">
+                  <div class="port-title">StreamLine</div>
+                  <div class="port-desc">Conversion optimization.</div>
+                </div>
+              </a>
             </div>
-            <button class="p-cta" style="background:var(--card); color:var(--fg); border:1px solid var(--border)">🛒 Cart (0)</button>
           </div>
         </div>
-        <div class="p-sec p-in">
-          <div class="h-ecomm">
-            <div style="flex:1">
-              <div class="p-eyebrow">New Arrival</div>
-              <h1 class="p-h1">The Fall Collection is here.</h1>
-              <p class="p-lead">Discover our latest premium essentials crafted for comfort and style.</p>
-              <a href="#" class="p-btn p-btn-p">Shop Now</a>
+      `,
+      ecommerce: `
+        ${getNavHtml('ecommerce')}
+        <div class="p-sec" style="text-align:center;">
+          <div class="p-in-xs">
+            <h1 class="p-h1 sm">The Fall Collection is here.</h1>
+            <p class="p-lead">Discover our latest premium essentials crafted for comfort and style.</p>
+            <div class="p-btns" style="justify-content:center">
+              <a href="#" class="p-btn p-btn-p">Shop now</a>
             </div>
-            <div style="flex:1; aspect-ratio:4/3; background:var(--muted); border-radius:var(--r-xl);"></div>
           </div>
-          
-          <div class="ec-grid">
-            <div class="ec-card">
-              <div class="ec-img"></div>
-              <div style="padding:16px">
-                <div>Everyday Tee</div>
-                <div class="ec-price">$35.00</div>
-              </div>
-            </div>
-            <div class="ec-card">
-              <div class="ec-img"></div>
-              <div style="padding:16px">
-                <div>Canvas Tote</div>
-                <div class="ec-price">$45.00</div>
-              </div>
-            </div>
-            <div class="ec-card">
-              <div class="ec-img"></div>
-              <div style="padding:16px">
-                <div>Minimalist Watch</div>
-                <div class="ec-price">$120.00</div>
-              </div>
+        </div>
+        
+        <div class="p-sec" style="padding-top:0;">
+          <div class="p-in">
+            <div class="ec-grid">
+              <a href="#" class="ec-card">
+                <div class="ec-img">E</div>
+                <div style="padding:16px">
+                  <div style="font-size:14px; font-weight:600; color:var(--fg)">Everyday Tee</div>
+                  <div class="ec-price">$35.00</div>
+                </div>
+              </a>
+              <a href="#" class="ec-card">
+                <div class="ec-img">C</div>
+                <div style="padding:16px">
+                  <div style="font-size:14px; font-weight:600; color:var(--fg)">Canvas Tote</div>
+                  <div class="ec-price">$45.00</div>
+                </div>
+              </a>
+              <a href="#" class="ec-card">
+                <div class="ec-img">M</div>
+                <div style="padding:16px">
+                  <div style="font-size:14px; font-weight:600; color:var(--fg)">Minimalist Watch</div>
+                  <div class="ec-price">$120.00</div>
+                </div>
+              </a>
+              <a href="#" class="ec-card">
+                <div class="ec-img">L</div>
+                <div style="padding:16px">
+                  <div style="font-size:14px; font-weight:600; color:var(--fg)">Leather Wallet</div>
+                  <div class="ec-price">$60.00</div>
+                </div>
+              </a>
             </div>
           </div>
         </div>
       `,
       content: `
-        <div class="p-nav" style="border-bottom:none; background:transparent">
-          <div class="p-nav-in">
-            <a href="#" class="p-brand">
-              <div class="p-brand-name">{{brand}} Blog</div>
-            </a>
-            <div class="p-nav-links">
-              <a href="#" class="p-nav-link">Tech</a>
-              <a href="#" class="p-nav-link">Design</a>
-              <a href="#" class="p-nav-link">Business</a>
+        ${getNavHtml('content')}
+        <div class="p-sec" style="text-align:center;">
+          <div class="p-in-xs">
+            <h1 class="p-h1 sm">{{brand}}</h1>
+            <p class="p-lead">Welcome to my digital garden. I write about technology, design, and business.</p>
+            <div style="display:flex; gap:12px; max-width:440px; margin:0 auto;">
+              <input type="email" placeholder="Enter your email" style="flex:1; padding:14px 20px; border-radius:12px; border:1px solid var(--border); background:var(--bg); color:var(--fg); font-family:var(--ff-sans); font-size:15px; outline:none;" />
+              <button class="p-btn p-btn-p">Subscribe</button>
             </div>
           </div>
         </div>
-        <div class="p-sec p-in-n">
-          <div style="display:flex; gap:12px; font-size:13px; color:var(--muted-fg); margin-bottom:20px;">
-            <span style="color:var(--primary); font-weight:600">Technology</span>
-            <span>•</span>
-            <span>Oct 24, 2026</span>
-          </div>
-          <h1 class="p-h1" style="font-size:48px;">The future of web development is composable.</h1>
-          <p class="p-lead">An in-depth look at how component-driven architectures are reshaping the way we build the internet.</p>
-          <div style="width:100%; aspect-ratio:2/1; background:var(--muted); border-radius:16px; margin:40px 0;"></div>
-          <div style="font-size:17px; line-height:1.8; color:var(--muted-fg);">
-            <p style="margin-bottom:24px;">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-            <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+
+        <div class="p-sec" style="padding-top:0;">
+          <div class="p-in-s">
+            <h2 class="p-h2" style="font-size:20px; margin-bottom:32px;">Latest posts</h2>
+            <div style="display:flex; flex-direction:column; gap:24px;">
+              <a href="#" class="post-card">
+                <div class="post-img">IMG</div>
+                <div>
+                  <h3 class="post-title">The future of web development is composable</h3>
+                  <p class="post-exc">An in-depth look at how component-driven architectures are reshaping the way we build the internet.</p>
+                  <p class="post-date">October 24, 2026</p>
+                </div>
+              </a>
+              <a href="#" class="post-card">
+                <div class="post-img">IMG</div>
+                <div>
+                  <h3 class="post-title">Designing for accessibility</h3>
+                  <p class="post-exc">Why inclusive design is not just a nice-to-have, but a core requirement for modern applications.</p>
+                  <p class="post-date">September 12, 2026</p>
+                </div>
+              </a>
+            </div>
           </div>
         </div>
       `,
       marketing: `
-        <div class="p-nav">
-          <div class="p-nav-in">
-            <a href="#" class="p-brand">
-              <div class="p-brand-name">{{brand}}</div>
-            </a>
-            <div class="p-nav-links">
-              <a href="#" class="p-nav-link">Platform</a>
-              <a href="#" class="p-nav-link">Solutions</a>
-            </div>
-            <button class="p-cta">Request Demo</button>
-          </div>
-        </div>
+        ${getNavHtml('marketing')}
         <div class="p-sec h-saas" style="padding-top:160px; padding-bottom:160px;">
-          <div class="p-in-n">
+          <div class="p-in-m">
             <h1 class="p-h1">Grow your audience. Own your data.</h1>
             <p class="p-lead">The all-in-one marketing platform for creators who want to turn their passion into a sustainable business.</p>
             <div style="display:flex; gap:12px; max-width:440px; margin:0 auto;">
               <input type="email" placeholder="Enter your email" style="flex:1; padding:14px 20px; border-radius:12px; border:1px solid var(--border); background:var(--bg); color:var(--fg); font-family:var(--ff-sans); font-size:15px; outline:none;" />
-              <button class="p-btn p-btn-p">Subscribe</button>
+              <button class="p-btn p-btn-p">Join Waitlist</button>
             </div>
             <p style="margin-top:16px; font-size:13px; color:var(--muted-fg);">Join 10,000+ creators building with us.</p>
           </div>
