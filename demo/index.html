@@ -450,16 +450,16 @@
       const g = parseInt(hex.substring(2, 4), 16);
       const b = parseInt(hex.substring(4, 6), 16);
       
-      const badgeStyles = \`
-        .p-badge { background: rgba(\${r}, \${g}, \${b}, 0.1) !important; border: 1px solid rgba(\${r}, \${g}, \${b}, 0.25) !important; color: var(--primary) !important; }
-        .p-feat-icon { background: rgba(\${r}, \${g}, \${b}, 0.1) !important; color: var(--primary) !important; }
-      \`;
+      const badgeStyles = `
+        .p-badge { background: rgba(${r}, ${g}, ${b}, 0.1) !important; border: 1px solid rgba(${r}, ${g}, ${b}, 0.25) !important; color: var(--primary) !important; }
+        .p-feat-icon { background: rgba(${r}, ${g}, ${b}, 0.1) !important; color: var(--primary) !important; }
+      `;
       
       // Get template and inject values
       let html = templates[state.template].replace(/{{brand}}/g, state.brand);
       
       // Add custom styles for the dynamic badge
-      html += \`<style>\${badgeStyles}</style>\`;
+      html += `<style>${badgeStyles}</style>`;
 
       root.innerHTML = html;
     }
