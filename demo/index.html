@@ -4,1417 +4,498 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Launchpad — Interactive Demo</title>
-  <meta name="description" content="See how Launchpad adapts to six different site types by changing a single config value. Live preview of SaaS, portfolio, agency, ecommerce, content, and marketing layouts." />
+  <meta name="description" content="Try Launchpad interactively. Change the site type, name, and color — the preview updates live to show exactly what ships." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+    /* SHELL (dark editor frame) */
     :root {
-      --bg: #0a0a0f;
-      --surface: #111118;
-      --surface2: #18181f;
-      --border: #2a2a35;
-      --border-subtle: #1e1e28;
-      --text: #f0f0f5;
-      --text-muted: #8888a0;
-      --text-dim: #555568;
-      --accent: #7c6aff;
-      --accent-glow: rgba(124,106,255,0.15);
-      --green: #22c55e;
-      --amber: #f59e0b;
-      --red: #ef4444;
-      --code-bg: #0d0d15;
+      --sh-bg: #0f0f11;
+      --sh-surf: #18181c;
+      --sh-surf2: #1f1f24;
+      --sh-border: #2d2d35;
+      --sh-text: #e8e8f0;
+      --sh-muted: #888899;
+      --sh-dim: #555566;
+      --sh-accent: #b87333;
+      --c-blue: #79b8ff;
+      --c-green: #9ece6a;
+      --c-red: #ef4444;
+      --code-bg: #0d0d12;
     }
 
-    html, body {
-      height: 100%;
+    html, body { height: 100%; background: var(--sh-bg); color: var(--sh-text); font-family: 'Inter', sans-serif; font-size: 14px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+    /* HEADER */
+    .sh-header { display:flex; align-items:center; justify-content:space-between; padding:12px 24px; border-bottom:1px solid var(--sh-border); background:rgba(15,15,17,.96); backdrop-filter:blur(12px); position:sticky; top:0; z-index:100; }
+    .sh-logo { display:flex; align-items:center; gap:9px; font-size:14px; font-weight:600; color:var(--sh-text); text-decoration:none; }
+    .sh-logo-icon { width:26px; height:26px; background:var(--sh-accent); border-radius:7px; display:flex; align-items:center; justify-content:center; font-size:12px; }
+    .sh-badge { background:rgba(184,115,51,.12); border:1px solid rgba(184,115,51,.3); color:#d4945a; padding:3px 11px; border-radius:100px; font-size:11px; font-weight:500; }
+    .sh-actions { display:flex; align-items:center; gap:10px; }
+    .btn-ghost { background:transparent; border:1px solid var(--sh-border); color:var(--sh-muted); padding:6px 13px; border-radius:8px; font-size:12px; font-family:'Inter',sans-serif; cursor:pointer; text-decoration:none; transition:border-color .15s,color .15s; }
+    .btn-ghost:hover { border-color:var(--sh-accent); color:var(--sh-text); }
+    .btn-primary { background:var(--sh-accent); border:none; color:#fff; padding:7px 15px; border-radius:8px; font-size:12px; font-weight:600; font-family:'Inter',sans-serif; cursor:pointer; text-decoration:none; }
+
+    /* SPLIT LAYOUT */
+    .app { display:flex; height:calc(100vh - 53px); overflow:hidden; }
+
+    /* CONFIG PANEL */
+    .cfg-panel { width:340px; flex-shrink:0; background:var(--sh-surf); border-right:1px solid var(--sh-border); display:flex; flex-direction:column; overflow:hidden; }
+    .panel-titlebar { display:flex; align-items:center; gap:8px; padding:12px 16px 10px; border-bottom:1px solid rgba(45,45,53,.7); }
+    .wm { display:flex; gap:5px; }
+    .wm-dot { width:10px; height:10px; border-radius:50%; }
+    .panel-fname { font-family:'Fira Code',monospace; font-size:11px; color:var(--sh-muted); margin-left:4px; }
+    .cfg-scroll { flex:1; overflow-y:auto; padding:18px 16px; display:flex; flex-direction:column; gap:22px; }
+    .cfg-scroll::-webkit-scrollbar { width:3px; }
+    .cfg-scroll::-webkit-scrollbar-thumb { background:var(--sh-border); border-radius:4px; }
+    .cfg-label { font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:.1em; color:var(--sh-dim); margin-bottom:8px; }
+
+    /* type grid */
+    .type-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:5px; }
+    .type-btn { background:var(--sh-surf2); border:1px solid var(--sh-border); border-radius:8px; padding:8px 4px 7px; cursor:pointer; text-align:center; transition:all .12s; font-family:'Inter',sans-serif; }
+    .type-btn:hover { border-color:var(--sh-accent); }
+    .type-btn.active { border-color:var(--sh-accent); background:rgba(184,115,51,.1); }
+    .type-icon { font-size:15px; display:block; margin-bottom:3px; }
+    .type-lbl { font-size:10px; font-weight:500; color:var(--sh-muted); }
+    .type-btn.active .type-lbl { color:#d4945a; }
+
+    /* inputs */
+    .cfg-input { background:var(--sh-surf2); border:1px solid var(--sh-border); border-radius:8px; padding:8px 11px; color:var(--sh-text); font-family:'Fira Code',monospace; font-size:12px; outline:none; width:100%; transition:border-color .12s; }
+    .cfg-input:focus { border-color:var(--sh-accent); }
+
+    /* swatches */
+    .sw-row { display:flex; gap:6px; flex-wrap:wrap; }
+    .sw { width:24px; height:24px; border-radius:6px; cursor:pointer; border:2px solid transparent; transition:transform .1s,border-color .1s; flex-shrink:0; }
+    .sw:hover { transform:scale(1.15); }
+    .sw.active { border-color:#fff; }
+
+    /* PREVIEW PANEL */
+    .prev-panel { flex:1; display:flex; flex-direction:column; overflow:hidden; }
+    .prev-bar { display:flex; align-items:center; gap:8px; padding:9px 16px; background:var(--sh-surf); border-bottom:1px solid var(--sh-border); flex-shrink:0; }
+    .url-bar { flex:1; background:var(--sh-surf2); border:1px solid var(--sh-border); border-radius:6px; padding:4px 10px; display:flex; align-items:center; gap:6px; }
+    .url-lock { color:#22c55e; font-size:9px; }
+    .url-txt { font-family:'Fira Code',monospace; font-size:11px; color:var(--sh-muted); }
+    .prev-wrap { flex:1; overflow:hidden; }
+    .prev-scroll { width:100%; height:100%; overflow-y:auto; overflow-x:hidden; background:#fff;}
+    .prev-scroll::-webkit-scrollbar { width:4px; }
+    .prev-scroll::-webkit-scrollbar-thumb { background:#d0c8bf; border-radius:4px; }
+
+    /* ========== PREVIEW THEME — mirrors globals.css light mode ========== */
+    .prev-root {
+      --bg: #f9f7f4;
+      --fg: #2c2416;
+      --card: #ffffff;
+      --primary: #b87333;
+      --primary-fg: #ffffff;
+      --muted: #f2ede6;
+      --muted-fg: #7a6b58;
+      --border: #e3dbd0;
+      --r: 12px;
+      --r-xl: 20px;
+      --ff-display: 'Playfair Display', Georgia, serif;
+      --ff-sans: 'Inter', system-ui, sans-serif;
+      --ff-mono: 'Fira Code', monospace;
       background: var(--bg);
-      color: var(--text);
-      font-family: 'Inter', sans-serif;
-      font-size: 14px;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* ── HEADER ── */
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 28px;
-      border-bottom: 1px solid var(--border);
-      background: rgba(10,10,15,0.95);
-      backdrop-filter: blur(12px);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--text);
-      text-decoration: none;
-    }
-
-    .logo-icon {
-      width: 28px;
-      height: 28px;
-      background: linear-gradient(135deg, var(--accent), #a855f7);
-      border-radius: 7px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-    }
-
-    .header-badge {
-      background: var(--accent-glow);
-      border: 1px solid rgba(124,106,255,0.3);
-      color: #a89fff;
-      padding: 4px 12px;
-      border-radius: 100px;
-      font-size: 12px;
-      font-weight: 500;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .btn-ghost {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      padding: 7px 14px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-family: 'Inter', sans-serif;
-      cursor: pointer;
-      text-decoration: none;
-      transition: all 0.15s;
-    }
-    .btn-ghost:hover { border-color: var(--accent); color: var(--text); }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), #9b59ff);
-      border: none;
-      color: #fff;
-      padding: 8px 16px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 500;
-      font-family: 'Inter', sans-serif;
-      cursor: pointer;
-      text-decoration: none;
-      transition: opacity 0.15s;
-    }
-    .btn-primary:hover { opacity: 0.88; }
-
-    /* ── MAIN LAYOUT ── */
-    .app {
-      display: flex;
-      height: calc(100vh - 57px);
-      overflow: hidden;
-    }
-
-    /* ── LEFT PANEL ── */
-    .config-panel {
-      width: 360px;
-      flex-shrink: 0;
-      background: var(--surface);
-      border-right: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-
-    .panel-header {
-      padding: 16px 20px 12px;
-      border-bottom: 1px solid var(--border-subtle);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .panel-title {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-
-    .dot { width: 6px; height: 6px; border-radius: 50%; }
-    .dot-red { background: #ff5f56; }
-    .dot-amber { background: #ffbd2e; }
-    .dot-green { background: #27c93f; }
-
-    .panel-dots { display: flex; gap: 5px; margin-right: 6px; }
-
-    .config-scroll {
-      flex: 1;
-      overflow-y: auto;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
-    }
-
-    .config-scroll::-webkit-scrollbar { width: 4px; }
-    .config-scroll::-webkit-scrollbar-track { background: transparent; }
-    .config-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
-
-    .config-section {}
-    .config-label {
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-dim);
-      margin-bottom: 10px;
-    }
-
-    /* site type tabs */
-    .site-type-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 6px;
-    }
-
-    .type-btn {
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 6px;
-      cursor: pointer;
-      text-align: center;
-      transition: all 0.15s;
-      font-family: 'Inter', sans-serif;
-    }
-    .type-btn:hover { border-color: var(--accent); background: var(--accent-glow); }
-    .type-btn.active {
-      border-color: var(--accent);
-      background: var(--accent-glow);
-      box-shadow: 0 0 0 1px var(--accent);
-    }
-    .type-btn-icon { font-size: 16px; display: block; margin-bottom: 4px; }
-    .type-btn-label { font-size: 11px; font-weight: 500; color: var(--text-muted); }
-    .type-btn.active .type-btn-label { color: #a89fff; }
-
-    /* text input */
-    .config-input-group { display: flex; flex-direction: column; gap: 6px; }
-    .config-input-label { font-size: 12px; color: var(--text-muted); font-weight: 500; }
-    .config-input {
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 9px 12px;
-      color: var(--text);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
-      outline: none;
-      transition: border-color 0.15s;
-      width: 100%;
-    }
-    .config-input:focus { border-color: var(--accent); }
-
-    /* color picker */
-    .color-grid {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .color-swatch {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      cursor: pointer;
-      border: 2px solid transparent;
-      transition: transform 0.1s, border-color 0.1s;
-      flex-shrink: 0;
-    }
-    .color-swatch:hover { transform: scale(1.15); }
-    .color-swatch.active { border-color: white; transform: scale(1.1); }
-
-    /* toggles */
-    .toggle-list { display: flex; flex-direction: column; gap: 8px; }
-    .toggle-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 12px;
-      background: var(--surface2);
-      border-radius: 8px;
-      border: 1px solid var(--border-subtle);
-    }
-    .toggle-name { font-size: 12px; color: var(--text-muted); }
-    .toggle-desc { font-size: 11px; color: var(--text-dim); margin-top: 1px; }
-
-    .toggle {
-      position: relative;
-      width: 34px;
-      height: 18px;
-      flex-shrink: 0;
-    }
-    .toggle input { opacity: 0; width: 0; height: 0; position: absolute; }
-    .toggle-track {
-      position: absolute;
-      inset: 0;
-      background: var(--border);
-      border-radius: 18px;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-    .toggle input:checked + .toggle-track { background: var(--accent); }
-    .toggle-track::after {
-      content: '';
-      position: absolute;
-      top: 2px;
-      left: 2px;
-      width: 14px;
-      height: 14px;
-      background: white;
-      border-radius: 50%;
-      transition: transform 0.2s;
-    }
-    .toggle input:checked + .toggle-track::after { transform: translateX(16px); }
-
-    /* live code snippet */
-    .code-preview {
-      background: var(--code-bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px 16px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      line-height: 1.7;
-      color: #b0b0cc;
-      white-space: pre;
-      overflow-x: auto;
-    }
-
-    .code-comment { color: #555570; }
-    .code-key { color: #79b8ff; }
-    .code-string { color: #9ece6a; }
-    .code-bool-true { color: var(--green); }
-    .code-bool-false { color: var(--red); }
-    .code-bracket { color: var(--text-muted); }
-
-    /* ── RIGHT PANEL ── */
-    .preview-panel {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-
-    .preview-bar {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 20px;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      flex-shrink: 0;
-    }
-
-    .preview-bar-dots { display: flex; gap: 5px; }
-
-    .url-bar {
-      flex: 1;
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 5px 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .url-icon { color: var(--green); font-size: 10px; }
-    .url-text {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .preview-frame-wrap {
-      flex: 1;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .preview-inner {
-      width: 100%;
-      height: 100%;
-      overflow-y: auto;
-      overflow-x: hidden;
-    }
-    .preview-inner::-webkit-scrollbar { width: 4px; }
-    .preview-inner::-webkit-scrollbar-track { background: transparent; }
-    .preview-inner::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
-
-    /* ── PREVIEW CONTENT ── */
-    .preview-root {
+      color: var(--fg);
+      font-family: var(--ff-sans);
       min-height: 100%;
-      font-family: 'Inter', sans-serif;
-      transition: background 0.3s;
+      transition: opacity 0.2s;
     }
 
     /* NAV */
-    .prev-nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 32px;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      backdrop-filter: blur(12px);
-      background: rgba(0,0,0,0.5);
-    }
-    .prev-nav-logo {
-      font-weight: 700;
-      font-size: 16px;
-      color: white;
-    }
-    .prev-nav-links { display: flex; gap: 20px; }
-    .prev-nav-link { font-size: 13px; color: rgba(255,255,255,0.6); text-decoration: none; }
-    .prev-nav-link:hover { color: white; }
-    .prev-nav-cta {
-      border: none;
-      padding: 7px 16px;
-      border-radius: 7px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      color: white;
-      font-family: 'Inter', sans-serif;
-    }
+    .p-nav { position:sticky; top:0; z-index:50; border-bottom:1px solid rgba(227,219,208,.6); background:rgba(249,247,244,.88); backdrop-filter:blur(12px); }
+    .p-nav-in { max-width:900px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; padding:14px 24px; }
+    .p-brand { display:flex; align-items:center; gap:8px; font-weight:600; color:var(--fg); text-decoration:none; font-size:15px; }
+    .p-brand-icon { width:30px; height:30px; border-radius:8px; display:flex; align-items:center; justify-content:center; flex-shrink:0; color:white; font-size:13px; background:var(--primary); }
+    .p-brand-name { font-family:var(--ff-display); }
+    .p-nav-links { display:flex; align-items:center; gap:28px; }
+    .p-nav-link { font-size:13px; color:var(--muted-fg); text-decoration:none; }
+    .p-nav-link:hover { color:var(--fg); }
+    .p-cta { padding:8px 16px; border-radius:9px; font-size:13px; font-weight:600; text-decoration:none; border:none; cursor:pointer; font-family:var(--ff-sans); color:white; background:var(--primary); }
 
-    /* HERO - SAAS */
-    .prev-hero-saas {
-      padding: 90px 32px 70px;
-      text-align: center;
-    }
-    .prev-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 14px;
-      border-radius: 100px;
-      font-size: 12px;
-      font-weight: 500;
-      margin-bottom: 24px;
-    }
-    .prev-h1 {
-      font-size: 48px;
-      font-weight: 800;
-      line-height: 1.1;
-      color: white;
-      margin-bottom: 20px;
-      letter-spacing: -0.02em;
-    }
-    .prev-h1 span { background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .prev-sub {
-      font-size: 18px;
-      color: rgba(255,255,255,0.55);
-      max-width: 480px;
-      margin: 0 auto 36px;
-      line-height: 1.6;
-    }
-    .prev-hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-    .prev-btn-primary {
-      padding: 12px 28px;
-      border-radius: 10px;
-      font-size: 15px;
-      font-weight: 600;
-      color: white;
-      border: none;
-      cursor: pointer;
-      font-family: 'Inter', sans-serif;
-    }
-    .prev-btn-secondary {
-      padding: 12px 28px;
-      border-radius: 10px;
-      font-size: 15px;
-      font-weight: 500;
-      color: rgba(255,255,255,0.7);
-      border: 1px solid rgba(255,255,255,0.2);
-      background: transparent;
-      cursor: pointer;
-      font-family: 'Inter', sans-serif;
-    }
+    /* LAYOUT */
+    .p-sec { padding:72px 24px; }
+    .p-sec-sm { padding:48px 24px; }
+    .p-in { max-width:900px; margin:0 auto; }
+    .p-in-n { max-width:660px; margin:0 auto; }
+    .p-muted { background:var(--muted); }
+    .p-border-y { border-top:1px solid var(--border); border-bottom:1px solid var(--border); background:var(--muted); }
+    .p-center { text-align:center; }
 
+    /* TYPOGRAPHY */
+    .p-eyebrow { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; margin-bottom:10px; color:var(--primary); }
+    .p-h1 { font-family:var(--ff-display); font-size:52px; font-weight:800; line-height:1.1; letter-spacing:-.01em; color:var(--fg); margin-bottom:18px; }
+    .p-h2 { font-family:var(--ff-display); font-size:30px; font-weight:700; line-height:1.2; color:var(--fg); margin-bottom:10px; }
+    .p-lead { font-size:16px; color:var(--muted-fg); line-height:1.7; margin-bottom:26px; }
+
+    /* BUTTONS */
+    .p-btn { display:inline-flex; align-items:center; gap:8px; padding:12px 26px; border-radius:10px; font-size:14px; font-weight:600; font-family:var(--ff-sans); text-decoration:none; border:none; cursor:pointer; transition:all .15s; }
+    .p-btn-p { background:var(--primary); color:white; }
+    .p-btn-g { background:var(--card); color:var(--fg); border:1px solid var(--border); }
+    .p-btn-g:hover { background:var(--muted); }
+    .p-btns { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+
+    /* BADGE */
+    .p-badge { display:inline-flex; align-items:center; gap:6px; background:rgba(184,115,51,.1); border:1px solid rgba(184,115,51,.25); color:var(--primary); padding:5px 14px; border-radius:100px; font-size:12px; font-weight:600; margin-bottom:20px; }
+    
     /* FEATURES */
-    .prev-features {
-      padding: 60px 32px;
-    }
-    .prev-section-label {
-      font-size: 12px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      text-align: center;
-      margin-bottom: 12px;
-    }
-    .prev-section-title {
-      font-size: 32px;
-      font-weight: 700;
-      text-align: center;
-      color: white;
-      margin-bottom: 10px;
-    }
-    .prev-section-sub {
-      font-size: 16px;
-      color: rgba(255,255,255,0.5);
-      text-align: center;
-      margin-bottom: 48px;
-    }
-    .prev-features-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-    .prev-feature-card {
-      border-radius: 12px;
-      padding: 20px;
-      border: 1px solid rgba(255,255,255,0.08);
-      background: rgba(255,255,255,0.03);
-    }
-    .prev-feature-icon { font-size: 20px; margin-bottom: 10px; }
-    .prev-feature-name { font-size: 14px; font-weight: 600; color: white; margin-bottom: 6px; }
-    .prev-feature-desc { font-size: 12px; color: rgba(255,255,255,0.45); line-height: 1.5; }
+    .p-feat-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:40px; }
+    .p-feat { background:var(--card); border:1px solid var(--border); border-radius:var(--r); padding:20px; transition:box-shadow .2s; }
+    .p-feat:hover { box-shadow:0 4px 20px rgba(0,0,0,.07); }
+    .p-feat-icon { width:36px; height:36px; border-radius:9px; display:flex; align-items:center; justify-content:center; margin-bottom:12px; font-size:15px; background:rgba(184,115,51,.1); color:var(--primary); }
+    .p-feat-name { font-size:13px; font-weight:600; color:var(--fg); margin-bottom:5px; }
+    .p-feat-desc { font-size:11px; color:var(--muted-fg); line-height:1.55; }
 
-    /* PRICING */
-    .prev-pricing {
-      padding: 60px 32px;
-    }
-    .prev-pricing-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      max-width: 900px;
-      margin: 0 auto;
-    }
-    .prev-plan {
-      border-radius: 14px;
-      padding: 24px;
-      border: 1px solid rgba(255,255,255,0.1);
-      background: rgba(255,255,255,0.03);
-    }
-    .prev-plan.highlighted {
-      border-color: var(--accent-primary, #7c6aff);
-      background: rgba(124,106,255,0.07);
-    }
-    .prev-plan-badge {
-      display: inline-block;
-      font-size: 10px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 3px 8px;
-      border-radius: 100px;
-      margin-bottom: 12px;
-      background: rgba(124,106,255,0.2);
-      color: #a89fff;
-    }
-    .prev-plan-name { font-size: 16px; font-weight: 700; color: white; margin-bottom: 4px; }
-    .prev-plan-desc { font-size: 12px; color: rgba(255,255,255,0.45); margin-bottom: 16px; }
-    .prev-plan-price { font-size: 32px; font-weight: 800; color: white; margin-bottom: 4px; }
-    .prev-plan-price span { font-size: 14px; font-weight: 400; color: rgba(255,255,255,0.45); }
-    .prev-plan-features { list-style: none; margin: 16px 0; }
-    .prev-plan-feature {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      color: rgba(255,255,255,0.6);
-      padding: 4px 0;
-    }
-    .prev-plan-feature::before { content: '✓'; color: var(--green); font-weight: 700; }
-    .prev-plan-cta {
-      width: 100%;
-      padding: 10px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      border: none;
-      font-family: 'Inter', sans-serif;
-      color: white;
-    }
+    /* HERO STYLES - specialized per template */
+    .h-saas { text-align:center; padding:100px 20px; }
+    .h-portfolio { text-align:left; padding:80px 20px; display:flex; align-items:center; justify-content:space-between;}
+    .h-portfolio .txt { max-width:500px; }
+    .h-agency { text-align:center; padding:80px 20px; }
+    .h-ecomm { display:flex; padding:60px 20px; gap:40px; align-items:center; }
+    .h-ecomm-img { flex:1; height:300px; background:var(--muted); border-radius:var(--r-xl); }
+    .h-content { max-width:700px; margin:0 auto; padding:80px 20px; }
+    .h-content-meta { display:flex; gap:10px; font-size:12px; color:var(--muted-fg); margin-bottom:16px; }
 
-    /* PORTFOLIO */
-    .prev-hero-portfolio {
-      padding: 80px 32px 40px;
-    }
-    .prev-portfolio-overline {
-      font-size: 13px;
-      margin-bottom: 16px;
-    }
-    .prev-portfolio-h1 {
-      font-size: 52px;
-      font-weight: 800;
-      color: white;
-      line-height: 1.05;
-      letter-spacing: -0.02em;
-      margin-bottom: 20px;
-    }
-    .prev-portfolio-sub {
-      font-size: 16px;
-      color: rgba(255,255,255,0.5);
-      max-width: 460px;
-      margin-bottom: 32px;
-    }
-    .prev-work-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-      padding: 0 32px 60px;
-    }
-    .prev-work-card {
-      border-radius: 14px;
-      overflow: hidden;
-      aspect-ratio: 16/10;
-      position: relative;
-      cursor: pointer;
-    }
-    .prev-work-thumb {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 32px;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.08);
-    }
-    .prev-work-info {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      padding: 20px;
-      background: linear-gradient(transparent, rgba(0,0,0,0.8));
-    }
-    .prev-work-title { font-size: 14px; font-weight: 600; color: white; }
-    .prev-work-tags { font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 3px; }
-
-    /* AGENCY */
-    .prev-hero-agency {
-      padding: 80px 32px 50px;
-    }
-    .prev-services-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      padding: 0 32px 50px;
-    }
-    .prev-service-card {
-      border-radius: 12px;
-      padding: 20px;
-      border: 1px solid rgba(255,255,255,0.07);
-      background: rgba(255,255,255,0.03);
-    }
-    .prev-service-icon { font-size: 24px; margin-bottom: 10px; }
-    .prev-service-name { font-size: 14px; font-weight: 600; color: white; margin-bottom: 6px; }
-    .prev-service-desc { font-size: 12px; color: rgba(255,255,255,0.45); }
-
-    /* ECOMMERCE */
-    .prev-hero-ecommerce { padding: 50px 32px 30px; }
-    .prev-product-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      padding: 0 32px 50px;
-    }
-    .prev-product-card {
-      border-radius: 12px;
-      border: 1px solid rgba(255,255,255,0.08);
-      overflow: hidden;
-      background: rgba(255,255,255,0.03);
-    }
-    .prev-product-img {
-      aspect-ratio: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 36px;
-      background: rgba(255,255,255,0.04);
-    }
-    .prev-product-info { padding: 12px; }
-    .prev-product-name { font-size: 13px; font-weight: 600; color: white; }
-    .prev-product-price { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 3px; }
-
-    /* CONTENT */
-    .prev-hero-content { padding: 70px 32px 40px; text-align: center; }
-    .prev-post-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr;
-      gap: 16px;
-      padding: 0 32px 50px;
-    }
-    .prev-post-featured {
-      border-radius: 14px;
-      border: 1px solid rgba(255,255,255,0.08);
-      overflow: hidden;
-      background: rgba(255,255,255,0.03);
-    }
-    .prev-post-thumb-large {
-      height: 180px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 48px;
-      background: rgba(255,255,255,0.05);
-    }
-    .prev-post-body { padding: 20px; }
-    .prev-post-tag { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
-    .prev-post-title { font-size: 18px; font-weight: 700; color: white; margin-bottom: 8px; }
-    .prev-post-excerpt { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.5; }
-    .prev-post-list { display: flex; flex-direction: column; gap: 12px; }
-    .prev-post-small {
-      border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.07);
-      overflow: hidden;
-      background: rgba(255,255,255,0.03);
-    }
-    .prev-post-thumb-small {
-      height: 70px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      background: rgba(255,255,255,0.05);
-    }
-    .prev-post-small-body { padding: 10px 12px; }
-    .prev-post-small-title { font-size: 13px; font-weight: 600; color: white; }
-    .prev-post-small-meta { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 3px; }
-
-    /* MARKETING */
-    .prev-hero-marketing {
-      min-height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 80px 32px;
-      text-align: center;
-    }
-    .prev-waitlist-form {
-      display: flex;
-      gap: 8px;
-      margin-top: 32px;
-      max-width: 380px;
-      width: 100%;
-    }
-    .prev-waitlist-input {
-      flex: 1;
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.15);
-      border-radius: 8px;
-      padding: 10px 14px;
-      color: white;
-      font-size: 14px;
-      font-family: 'Inter', sans-serif;
-      outline: none;
-    }
-    .prev-waitlist-btn {
-      padding: 10px 20px;
-      border-radius: 8px;
-      border: none;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      color: white;
-      font-family: 'Inter', sans-serif;
-      white-space: nowrap;
-    }
-    .prev-marketing-feature-pills {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      justify-content: center;
-      margin-top: 28px;
-    }
-    .prev-pill {
-      padding: 5px 12px;
-      border-radius: 100px;
-      font-size: 12px;
-      border: 1px solid rgba(255,255,255,0.12);
-      color: rgba(255,255,255,0.6);
-      background: rgba(255,255,255,0.04);
-    }
-
-    /* FOOTER */
-    .prev-footer {
-      padding: 28px 32px;
-      border-top: 1px solid rgba(255,255,255,0.08);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .prev-footer-logo { font-weight: 700; font-size: 14px; color: white; }
-    .prev-footer-links { display: flex; gap: 16px; }
-    .prev-footer-link { font-size: 12px; color: rgba(255,255,255,0.4); text-decoration: none; }
-    .prev-footer-copy { font-size: 12px; color: rgba(255,255,255,0.3); }
-
-    /* transition overlay */
-    .preview-root { transition: opacity 0.15s; }
-    .preview-root.fading { opacity: 0; }
-
-    /* responsive */
-    @media (max-width: 900px) {
-      .app { flex-direction: column; height: auto; }
-      .config-panel { width: 100%; height: auto; }
-      .preview-panel { height: 70vh; }
-      .prev-h1 { font-size: 32px; }
-      .prev-portfolio-h1 { font-size: 36px; }
-      .prev-features-grid { grid-template-columns: 1fr 1fr; }
-      .prev-pricing-grid { grid-template-columns: 1fr; }
-      .prev-work-grid { grid-template-columns: 1fr; }
-    }
   </style>
 </head>
 <body>
 
-<header>
-  <a href="https://github.com/BZDevelopments/launchpad-showcase" class="logo" target="_blank">
-    <div class="logo-icon">⚡</div>
-    Launchpad
-  </a>
-  <div class="header-badge">Interactive Demo</div>
-  <div class="header-actions">
-    <a href="https://github.com/BZDevelopments/launchpad-showcase" class="btn-ghost" target="_blank">GitHub →</a>
-    <a href="https://bzdevelopments.me" class="btn-primary" target="_blank">Purchase →</a>
+  <div class="sh-header">
+    <a href="#" class="sh-logo">
+      <div class="sh-logo-icon">🚀</div>
+      Launchpad Showcase
+      <span class="sh-badge">Interactive</span>
+    </a>
+    <div class="sh-actions">
+      <a href="https://github.com/BZDevelopments/launchpad-showcase" class="btn-ghost" target="_blank">View Docs</a>
+      <a href="https://bzdevelopments.me" class="btn-primary" target="_blank">Get Launchpad</a>
+    </div>
   </div>
-</header>
 
-<div class="app">
-  <!-- ── CONFIG PANEL ── -->
-  <aside class="config-panel">
-    <div class="panel-header">
-      <div class="panel-dots">
-        <div class="dot dot-red"></div>
-        <div class="dot dot-amber"></div>
-        <div class="dot dot-green"></div>
-      </div>
-      <div class="panel-title">site-config.ts</div>
-    </div>
-
-    <div class="config-scroll">
-
-      <!-- Site Type -->
-      <div class="config-section">
-        <div class="config-label">siteType</div>
-        <div class="site-type-grid">
-          <button class="type-btn active" data-type="saas" onclick="setType('saas', this)">
-            <span class="type-btn-icon">🚀</span>
-            <span class="type-btn-label">saas</span>
-          </button>
-          <button class="type-btn" data-type="portfolio" onclick="setType('portfolio', this)">
-            <span class="type-btn-icon">🎨</span>
-            <span class="type-btn-label">portfolio</span>
-          </button>
-          <button class="type-btn" data-type="agency" onclick="setType('agency', this)">
-            <span class="type-btn-icon">🏢</span>
-            <span class="type-btn-label">agency</span>
-          </button>
-          <button class="type-btn" data-type="ecommerce" onclick="setType('ecommerce', this)">
-            <span class="type-btn-icon">🛒</span>
-            <span class="type-btn-label">ecommerce</span>
-          </button>
-          <button class="type-btn" data-type="content" onclick="setType('content', this)">
-            <span class="type-btn-icon">📝</span>
-            <span class="type-btn-label">content</span>
-          </button>
-          <button class="type-btn" data-type="marketing" onclick="setType('marketing', this)">
-            <span class="type-btn-icon">📣</span>
-            <span class="type-btn-label">marketing</span>
-          </button>
+  <div class="app">
+    <!-- CONFIG PANEL -->
+    <div class="cfg-panel">
+      <div class="panel-titlebar">
+        <div class="wm">
+          <div class="wm-dot" style="background:#ed6a5e"></div>
+          <div class="wm-dot" style="background:#f4bf4f"></div>
+          <div class="wm-dot" style="background:#61c554"></div>
         </div>
+        <div class="panel-fname">config.ts</div>
       </div>
-
-      <!-- Site Name -->
-      <div class="config-section">
-        <div class="config-label">name</div>
-        <div class="config-input-group">
-          <input
-            id="nameInput"
-            class="config-input"
-            type="text"
-            value="Acme"
-            maxlength="24"
-            oninput="updateName(this.value)"
-          />
-        </div>
-      </div>
-
-      <!-- Primary Color -->
-      <div class="config-section">
-        <div class="config-label">primaryColor</div>
-        <div class="color-grid" id="colorGrid"></div>
-      </div>
-
-      <!-- Modules -->
-      <div class="config-section" id="modulesSection">
-        <div class="config-label">features.modules</div>
-        <div class="toggle-list">
-          <div class="toggle-row">
-            <div>
-              <div class="toggle-name">ai</div>
-              <div class="toggle-desc">Chat · Image Lab · Knowledge Base</div>
-            </div>
-            <label class="toggle">
-              <input type="checkbox" id="toggle-ai" checked onchange="updateModules()" />
-              <div class="toggle-track"></div>
-            </label>
-          </div>
-          <div class="toggle-row">
-            <div>
-              <div class="toggle-name">shop</div>
-              <div class="toggle-desc">Products · cart · checkout</div>
-            </div>
-            <label class="toggle">
-              <input type="checkbox" id="toggle-shop" onchange="updateModules()" />
-              <div class="toggle-track"></div>
-            </label>
-          </div>
-          <div class="toggle-row">
-            <div>
-              <div class="toggle-name">content</div>
-              <div class="toggle-desc">Blog post editor in dashboard</div>
-            </div>
-            <label class="toggle">
-              <input type="checkbox" id="toggle-content" onchange="updateModules()" />
-              <div class="toggle-track"></div>
-            </label>
-          </div>
-          <div class="toggle-row">
-            <div>
-              <div class="toggle-name">leads</div>
-              <div class="toggle-desc">Contact form submissions inbox</div>
-            </div>
-            <label class="toggle">
-              <input type="checkbox" id="toggle-leads" onchange="updateModules()" />
-              <div class="toggle-track"></div>
-            </label>
-          </div>
-          <div class="toggle-row">
-            <div>
-              <div class="toggle-name">projects</div>
-              <div class="toggle-desc">Portfolio / case study manager</div>
-            </div>
-            <label class="toggle">
-              <input type="checkbox" id="toggle-projects" onchange="updateModules()" />
-              <div class="toggle-track"></div>
-            </label>
+      
+      <div class="cfg-scroll">
+        
+        <div>
+          <div class="cfg-label">Site Template</div>
+          <div class="type-grid" id="template-grid">
+            <button class="type-btn active" data-tmpl="saas">
+              <span class="type-icon">☁️</span>
+              <span class="type-lbl">SaaS</span>
+            </button>
+            <button class="type-btn" data-tmpl="portfolio">
+              <span class="type-icon">🎨</span>
+              <span class="type-lbl">Portfolio</span>
+            </button>
+            <button class="type-btn" data-tmpl="agency">
+              <span class="type-icon">🏢</span>
+              <span class="type-lbl">Agency</span>
+            </button>
+            <button class="type-btn" data-tmpl="ecommerce">
+              <span class="type-icon">🛍️</span>
+              <span class="type-lbl">E-Commerce</span>
+            </button>
+            <button class="type-btn" data-tmpl="content">
+              <span class="type-icon">✍️</span>
+              <span class="type-lbl">Content</span>
+            </button>
+            <button class="type-btn" data-tmpl="marketing">
+              <span class="type-icon">📈</span>
+              <span class="type-lbl">Marketing</span>
+            </button>
           </div>
         </div>
-      </div>
 
-      <!-- Live Code Snippet -->
-      <div class="config-section">
-        <div class="config-label">config preview</div>
-        <div class="code-preview" id="codePreview"></div>
-      </div>
+        <div>
+          <div class="cfg-label">Brand Name</div>
+          <input type="text" class="cfg-input" id="brand-name" value="Acme Corp" />
+        </div>
 
-    </div>
-  </aside>
+        <div>
+          <div class="cfg-label">Primary Theme Color</div>
+          <div class="sw-row" id="color-picker">
+            <div class="sw active" data-color="#b87333" style="background:#b87333"></div>
+            <div class="sw" data-color="#0ea5e9" style="background:#0ea5e9"></div>
+            <div class="sw" data-color="#10b981" style="background:#10b981"></div>
+            <div class="sw" data-color="#8b5cf6" style="background:#8b5cf6"></div>
+            <div class="sw" data-color="#f43f5e" style="background:#f43f5e"></div>
+            <div class="sw" data-color="#18181b" style="background:#18181b"></div>
+          </div>
+        </div>
 
-  <!-- ── PREVIEW PANEL ── -->
-  <div class="preview-panel">
-    <div class="preview-bar">
-      <div class="preview-bar-dots">
-        <div class="dot dot-red"></div>
-        <div class="dot dot-amber"></div>
-        <div class="dot dot-green"></div>
-      </div>
-      <div class="url-bar">
-        <span class="url-icon">🔒</span>
-        <span class="url-text" id="urlText">https://acme.com</span>
       </div>
     </div>
-    <div class="preview-frame-wrap">
-      <div class="preview-inner">
-        <div class="preview-root" id="previewRoot"></div>
+
+    <!-- PREVIEW PANEL -->
+    <div class="prev-panel">
+      <div class="prev-bar">
+        <div class="url-bar">
+          <span class="url-lock">🔒</span>
+          <span class="url-txt">localhost:3000</span>
+        </div>
+      </div>
+      <div class="prev-wrap">
+        <div class="prev-scroll">
+          <div class="prev-root" id="preview-root">
+            <!-- Dynamic Content Injected Here -->
+          </div>
+        </div>
       </div>
     </div>
   </div>
-</div>
 
-<script>
-  /* ─── State ─── */
-  const state = {
-    type: 'saas',
-    name: 'Acme',
-    color: '#7c6aff',
-    modules: { ai: true, shop: false, content: false, leads: false, projects: false }
-  };
-
-  const COLORS = [
-    { hex: '#7c6aff', label: 'Violet' },
-    { hex: '#6366f1', label: 'Indigo' },
-    { hex: '#3b82f6', label: 'Blue' },
-    { hex: '#06b6d4', label: 'Cyan' },
-    { hex: '#10b981', label: 'Emerald' },
-    { hex: '#f59e0b', label: 'Amber' },
-    { hex: '#ef4444', label: 'Rose' },
-    { hex: '#ec4899', label: 'Pink' },
-    { hex: '#a855f7', label: 'Purple' },
-    { hex: '#f97316', label: 'Orange' },
-  ];
-
-  /* ─── Color grid init ─── */
-  const colorGrid = document.getElementById('colorGrid');
-  COLORS.forEach(c => {
-    const sw = document.createElement('div');
-    sw.className = 'color-swatch' + (c.hex === state.color ? ' active' : '');
-    sw.style.background = c.hex;
-    sw.title = c.label;
-    sw.onclick = () => setColor(c.hex, sw);
-    colorGrid.appendChild(sw);
-  });
-
-  /* ─── Setters ─── */
-  function setType(type, btn) {
-    state.type = type;
-    document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    render();
-  }
-
-  function updateName(v) {
-    state.name = v || 'Acme';
-    render();
-  }
-
-  function setColor(hex, sw) {
-    state.color = hex;
-    document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
-    sw.classList.add('active');
-    render();
-  }
-
-  function updateModules() {
-    ['ai','shop','content','leads','projects'].forEach(m => {
-      state.modules[m] = document.getElementById('toggle-' + m).checked;
-    });
-    render();
-  }
-
-  /* ─── Helpers ─── */
-  function colorWithAlpha(hex, a) {
-    const r = parseInt(hex.slice(1,3),16);
-    const g = parseInt(hex.slice(3,5),16);
-    const b = parseInt(hex.slice(5,7),16);
-    return `rgba(${r},${g},${b},${a})`;
-  }
-
-  function darken(hex, amount) {
-    let r = parseInt(hex.slice(1,3),16);
-    let g = parseInt(hex.slice(3,5),16);
-    let b = parseInt(hex.slice(5,7),16);
-    r = Math.max(0, r - amount);
-    g = Math.max(0, g - amount);
-    b = Math.max(0, b - amount);
-    return `rgb(${r},${g},${b})`;
-  }
-
-  /* ─── Code preview ─── */
-  function renderCode() {
-    const m = state.modules;
-    const c = `<span class="code-comment">// src/user-control/site-config.ts</span>
-<span class="code-bracket">export const</span> siteConfig = {
-  <span class="code-key">siteType</span>: <span class="code-string">"${state.type}"</span>,
-  <span class="code-key">name</span>:     <span class="code-string">"${state.name}"</span>,
-  <span class="code-key">primaryColor</span>: <span class="code-string">"${state.color}"</span>,
-
-  features: {
-    modules: {
-      <span class="code-key">ai</span>:       <span class="code-${m.ai ? 'bool-true' : 'bool-false'}">${m.ai}</span>,
-      <span class="code-key">shop</span>:     <span class="code-${m.shop ? 'bool-true' : 'bool-false'}">${m.shop}</span>,
-      <span class="code-key">content</span>:  <span class="code-${m.content ? 'bool-true' : 'bool-false'}">${m.content}</span>,
-      <span class="code-key">leads</span>:    <span class="code-${m.leads ? 'bool-true' : 'bool-false'}">${m.leads}</span>,
-      <span class="code-key">projects</span>: <span class="code-${m.projects ? 'bool-true' : 'bool-false'}">${m.projects}</span>,
-    }
-  }
-}`;
-    document.getElementById('codePreview').innerHTML = c;
-  }
-
-  /* ─── URL bar ─── */
-  function updateUrl() {
-    document.getElementById('urlText').textContent =
-      `https://${state.name.toLowerCase().replace(/\s+/g,'-')}.com`;
-  }
-
-  /* ─── Preview templates ─── */
-  function previewNav(bg) {
-    const typeLinks = {
-      saas: ['Features','Pricing','Docs','Blog'],
-      portfolio: ['Work','About','Contact'],
-      agency: ['Services','Work','About','Contact'],
-      ecommerce: ['Shop','About','Cart'],
-      content: ['Articles','Topics','About','Newsletter'],
-      marketing: []
-    }[state.type] || [];
-
-    const linksHtml = typeLinks.map(l =>
-      `<a href="#" class="prev-nav-link">${l}</a>`
-    ).join('');
-
-    const ctaLabel = {
-      saas: 'Get started',
-      portfolio: 'Hire me',
-      agency: 'Let\'s talk',
-      ecommerce: 'Shop now',
-      content: 'Subscribe',
-      marketing: 'Join waitlist'
-    }[state.type] || 'Get started';
-
-    return `
-      <nav class="prev-nav" style="background:rgba(0,0,0,0.45)">
-        <div class="prev-nav-logo" style="color:${state.color}">${state.name}</div>
-        <div class="prev-nav-links">${linksHtml}</div>
-        <button class="prev-nav-cta" style="background:${state.color}">${ctaLabel}</button>
-      </nav>`;
-  }
-
-  function previewSaas() {
-    const activeModules = Object.entries(state.modules).filter(([,v])=>v).map(([k])=>k);
-    const featureMap = {
-      ai: { icon: '🤖', name: 'AI Chat & Image Lab', desc: 'Streaming chat, image generation, and a RAG knowledge base powered by pgvector.' },
-      shop: { icon: '🛒', name: 'E-commerce', desc: 'Product catalog, shopping cart, and one-time Stripe Checkout. Orders tracked in the dashboard.' },
-      content: { icon: '📝', name: 'Blog Editor', desc: 'Markdown editor with draft/published states, managed from the dashboard.' },
-      leads: { icon: '📥', name: 'Leads Inbox', desc: 'Contact form submissions land in a dashboard inbox. No external CRM needed.' },
-      projects: { icon: '📂', name: 'Portfolio Manager', desc: 'Case studies and projects stored in the database, rendered on the homepage.' }
+  <script>
+    const state = {
+      template: 'saas',
+      brand: 'Acme Corp',
+      color: '#b87333'
     };
-    const defaultFeatures = [
-      { icon: '🔐', name: 'Authentication', desc: 'Better Auth with Google, GitHub, Email/Password and Magic Links. All flows implemented.' },
-      { icon: '💳', name: 'Subscriptions', desc: 'Stripe and LemonSqueezy both supported. Webhook handlers for the current API versions.' },
-      { icon: '🗄️', name: 'Database', desc: 'Drizzle ORM on PostgreSQL. Pre-written schemas for every module.' },
-      { icon: '📁', name: 'File Storage', desc: 'Presigned upload URLs to Cloudflare R2 or AWS S3.' },
-      { icon: '📧', name: 'Email', desc: 'Resend. Auth emails, contact notifications, and order confirmations all templated.' },
-      { icon: '🛡️', name: 'Security', desc: 'Rate limiting, CSP headers, CSRF protection. Disabled modules return 404 at middleware.' }
-    ];
 
-    const moduleFeatures = activeModules.map(k => featureMap[k]).filter(Boolean);
-    const allFeatures = [...defaultFeatures, ...moduleFeatures].slice(0, 6);
-
-    const featuresHtml = allFeatures.map(f => `
-      <div class="prev-feature-card">
-        <div class="prev-feature-icon">${f.icon}</div>
-        <div class="prev-feature-name">${f.name}</div>
-        <div class="prev-feature-desc">${f.desc}</div>
-      </div>
-    `).join('');
-
-    return `
-      <div style="background:linear-gradient(135deg, #0a0a12 0%, #0f0a1e 100%)">
-        ${previewNav()}
-        <div class="prev-hero-saas">
-          <div class="prev-badge" style="background:${colorWithAlpha(state.color,0.12)};border:1px solid ${colorWithAlpha(state.color,0.3)};color:${state.color}">
-            ⚡ Ship faster with ${state.name}
-          </div>
-          <h1 class="prev-h1">
-            Build your SaaS<br/>
-            <span style="background:linear-gradient(135deg,${state.color},${state.color}aa)">without the boilerplate</span>
-          </h1>
-          <p class="prev-sub">Auth, billing, AI, storage — all wired up. Deploy your first user-facing feature on day one.</p>
-          <div class="prev-hero-btns">
-            <button class="prev-btn-primary" style="background:${state.color}">Get started free</button>
-            <button class="prev-btn-secondary">View docs →</button>
+    const templates = {
+      saas: `
+        <div class="p-nav">
+          <div class="p-nav-in">
+            <a href="#" class="p-brand">
+              <div class="p-brand-icon">✨</div>
+              <div class="p-brand-name">{{brand}}</div>
+            </a>
+            <div class="p-nav-links">
+              <a href="#" class="p-nav-link">Features</a>
+              <a href="#" class="p-nav-link">Pricing</a>
+              <a href="#" class="p-nav-link">Docs</a>
+            </div>
+            <button class="p-cta">Get Started</button>
           </div>
         </div>
-        <div class="prev-features">
-          <div class="prev-section-label" style="color:${state.color}">What's included</div>
-          <h2 class="prev-section-title">Everything ships on day one</h2>
-          <p class="prev-section-sub">The infrastructure your product needs, already built and tested.</p>
-          <div class="prev-features-grid">${featuresHtml}</div>
-        </div>
-        <div class="prev-pricing">
-          <div class="prev-section-label" style="color:${state.color}">Pricing</div>
-          <h2 class="prev-section-title">Simple pricing</h2>
-          <p class="prev-section-sub">No hidden fees. Cancel any time.</p>
-          <div class="prev-pricing-grid">
-            <div class="prev-plan">
-              <div class="prev-plan-name">Free</div>
-              <div class="prev-plan-desc">For individuals exploring the platform.</div>
-              <div class="prev-plan-price">$0<span>/mo</span></div>
-              <ul class="prev-plan-features">
-                <li class="prev-plan-feature">10 AI requests / day</li>
-                <li class="prev-plan-feature">1 Knowledge Base</li>
-                <li class="prev-plan-feature">100 MB storage</li>
-                <li class="prev-plan-feature">Community support</li>
-              </ul>
-              <button class="prev-plan-cta" style="background:rgba(255,255,255,0.08);color:white">Get Started Free</button>
-            </div>
-            <div class="prev-plan highlighted" style="border-color:${state.color};background:${colorWithAlpha(state.color,0.07)}">
-              <div class="prev-plan-badge" style="background:${colorWithAlpha(state.color,0.2)};color:${state.color}">Most Popular</div>
-              <div class="prev-plan-name">Pro</div>
-              <div class="prev-plan-desc">For professionals who need more power.</div>
-              <div class="prev-plan-price">$29<span>/mo</span></div>
-              <ul class="prev-plan-features">
-                <li class="prev-plan-feature">100 AI requests / day</li>
-                <li class="prev-plan-feature">5 Knowledge Bases</li>
-                <li class="prev-plan-feature">10 GB storage</li>
-                <li class="prev-plan-feature">Image generation (500/mo)</li>
-                <li class="prev-plan-feature">Priority email support</li>
-                <li class="prev-plan-feature">API access</li>
-              </ul>
-              <button class="prev-plan-cta" style="background:${state.color}">Start Pro</button>
-            </div>
-            <div class="prev-plan">
-              <div class="prev-plan-name">Team</div>
-              <div class="prev-plan-desc">For teams building at scale.</div>
-              <div class="prev-plan-price">$79<span>/mo</span></div>
-              <ul class="prev-plan-features">
-                <li class="prev-plan-feature">Unlimited AI requests</li>
-                <li class="prev-plan-feature">Unlimited Knowledge Bases</li>
-                <li class="prev-plan-feature">100 GB storage</li>
-                <li class="prev-plan-feature">Up to 5 team members</li>
-                <li class="prev-plan-feature">Webhook integrations</li>
-              </ul>
-              <button class="prev-plan-cta" style="background:rgba(255,255,255,0.08)">Start Team</button>
+        <div class="p-sec h-saas">
+          <div class="p-in-n">
+            <div class="p-badge">🚀 Launch Faster Today</div>
+            <h1 class="p-h1">Build your SaaS in a weekend, not months.</h1>
+            <p class="p-lead">The ultimate boilerplate with authentication, database, billing, and email pre-configured. Start building your product immediately.</p>
+            <div class="p-btns" style="justify-content:center">
+              <a href="#" class="p-btn p-btn-p">Start Free Trial</a>
+              <a href="#" class="p-btn p-btn-g">View Documentation</a>
             </div>
           </div>
         </div>
-        ${previewFooter()}
-      </div>`;
-  }
-
-  function previewPortfolio() {
-    const works = [
-      { emoji: '🛍️', title: 'Shopfront Redesign', tags: 'UX Design · Webflow' },
-      { emoji: '📊', title: 'Analytics Dashboard', tags: 'React · Data Viz' },
-      { emoji: '🤖', title: 'AI Chat Interface', tags: 'Next.js · OpenAI' },
-      { emoji: '📱', title: 'Mobile Banking App', tags: 'iOS · Figma' },
-    ];
-    return `
-      <div style="background:#06060c">
-        ${previewNav()}
-        <div class="prev-hero-portfolio">
-          <div class="prev-portfolio-overline" style="color:${state.color}">Designer & Developer</div>
-          <h1 class="prev-portfolio-h1">I build products<br/>people love to use.</h1>
-          <p class="prev-portfolio-sub">Digital experiences from concept to code. Currently available for select projects.</p>
-          <div class="prev-hero-btns" style="justify-content:flex-start">
-            <button class="prev-btn-primary" style="background:${state.color}">View my work</button>
-            <button class="prev-btn-secondary">Get in touch</button>
-          </div>
-        </div>
-        <div class="prev-work-grid">
-          ${works.map(w => `
-            <div class="prev-work-card">
-              <div class="prev-work-thumb" style="background:${colorWithAlpha(state.color,0.05)};border-color:${colorWithAlpha(state.color,0.12)}">${w.emoji}</div>
-              <div class="prev-work-info">
-                <div class="prev-work-title">${w.title}</div>
-                <div class="prev-work-tags">${w.tags}</div>
+        <div class="p-sec p-muted">
+          <div class="p-in">
+            <div class="p-center">
+              <h2 class="p-h2">Everything you need</h2>
+              <p class="p-sub">Stop reinventing the wheel and focus on your core business logic.</p>
+            </div>
+            <div class="p-feat-grid">
+              <div class="p-feat">
+                <div class="p-feat-icon">🔐</div>
+                <div class="p-feat-name">Authentication</div>
+                <div class="p-feat-desc">Secure email and social login flows out of the box.</div>
               </div>
-            </div>
-          `).join('')}
-        </div>
-        ${previewFooter()}
-      </div>`;
-  }
-
-  function previewAgency() {
-    const services = [
-      { icon: '🎨', name: 'Brand & Design', desc: 'Identity systems, design languages, and component libraries built to last.' },
-      { icon: '💻', name: 'Web Development', desc: 'Full-stack builds on Next.js. Fast, accessible, and production-ready.' },
-      { icon: '📈', name: 'Growth & SEO', desc: 'Technical SEO, analytics setup, and content strategies that compound.' },
-      { icon: '📱', name: 'Mobile Apps', desc: 'Native iOS and Android, or cross-platform with React Native.' },
-      { icon: '🤖', name: 'AI Integration', desc: 'LLM-powered features added to existing products. Chat, search, recommendations.' },
-      { icon: '☁️', name: 'DevOps & Infra', desc: 'Cloud architecture, CI/CD pipelines, and infrastructure that scales.' },
-    ];
-    return `
-      <div style="background:#050509">
-        ${previewNav()}
-        <div class="prev-hero-agency" style="text-align:center">
-          <div class="prev-badge" style="background:${colorWithAlpha(state.color,0.1)};border:1px solid ${colorWithAlpha(state.color,0.25)};color:${state.color}">
-            ${state.name} Studio
-          </div>
-          <h1 class="prev-h1">We build digital products<br/>that move the needle</h1>
-          <p class="prev-sub" style="margin:0 auto 36px">Strategy, design, and engineering for startups and scale-ups. Fewer meetings, more shipped product.</p>
-          <div class="prev-hero-btns" style="justify-content:center">
-            <button class="prev-btn-primary" style="background:${state.color}">Start a project</button>
-            <button class="prev-btn-secondary">See our work</button>
-          </div>
-        </div>
-        <div class="prev-services-grid">
-          ${services.map(s => `
-            <div class="prev-service-card">
-              <div class="prev-service-icon">${s.icon}</div>
-              <div class="prev-service-name">${s.name}</div>
-              <div class="prev-service-desc">${s.desc}</div>
-            </div>
-          `).join('')}
-        </div>
-        ${previewFooter()}
-      </div>`;
-  }
-
-  function previewEcommerce() {
-    const products = [
-      { emoji: '👟', name: 'Air Runner Pro', price: '$120' },
-      { emoji: '🎧', name: 'Studio Headphones', price: '$249' },
-      { emoji: '⌚', name: 'Minimal Watch', price: '$89' },
-      { emoji: '💼', name: 'Leather Tote', price: '$175' },
-      { emoji: '🕶️', name: 'UV Sunglasses', price: '$65' },
-      { emoji: '🎒', name: 'Day Backpack', price: '$99' },
-    ];
-    return `
-      <div style="background:#06080a">
-        ${previewNav()}
-        <div class="prev-hero-ecommerce" style="text-align:center">
-          <h1 class="prev-h1" style="font-size:36px">
-            <span style="background:linear-gradient(135deg,${state.color},${state.color}aa);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent">${state.name}</span><br/>New collection out now
-          </h1>
-          <p class="prev-sub" style="font-size:15px">Free shipping over $75 · Easy 30-day returns</p>
-          <button class="prev-btn-primary" style="background:${state.color};margin-bottom:32px">Shop the collection</button>
-        </div>
-        <div class="prev-product-grid">
-          ${products.map(p => `
-            <div class="prev-product-card">
-              <div class="prev-product-img">${p.emoji}</div>
-              <div class="prev-product-info">
-                <div class="prev-product-name">${p.name}</div>
-                <div class="prev-product-price">${p.price}</div>
-                <button style="margin-top:8px;width:100%;padding:7px;border-radius:6px;border:1px solid ${colorWithAlpha(state.color,0.4)};background:transparent;color:${state.color};font-size:12px;cursor:pointer;font-family:'Inter',sans-serif">Add to cart</button>
+              <div class="p-feat">
+                <div class="p-feat-icon">💳</div>
+                <div class="p-feat-name">Billing</div>
+                <div class="p-feat-desc">Stripe integration for subscriptions and one-time payments.</div>
               </div>
-            </div>
-          `).join('')}
-        </div>
-        ${previewFooter()}
-      </div>`;
-  }
-
-  function previewContent() {
-    return `
-      <div style="background:#070710">
-        ${previewNav()}
-        <div class="prev-hero-content">
-          <div class="prev-section-label" style="color:${state.color}">${state.name} Journal</div>
-          <h1 class="prev-h1" style="font-size:40px">Ideas worth reading</h1>
-          <p class="prev-sub" style="font-size:15px">Essays, tutorials, and case studies for builders and thinkers. No filler.</p>
-          <input type="email" placeholder="Enter your email to subscribe →" style="background:rgba(255,255,255,0.06);border:1px solid ${colorWithAlpha(state.color,0.3)};border-radius:8px;padding:10px 16px;color:white;font-size:14px;font-family:'Inter',sans-serif;outline:none;width:340px;max-width:100%" />
-        </div>
-        <div class="prev-post-grid">
-          <div class="prev-post-featured">
-            <div class="prev-post-thumb-large" style="background:${colorWithAlpha(state.color,0.08)}">📐</div>
-            <div class="prev-post-body">
-              <div class="prev-post-tag" style="color:${state.color}">Design Systems</div>
-              <div class="prev-post-title">Why your component library is failing you</div>
-              <div class="prev-post-excerpt">Most design systems solve for documentation, not for the engineers who actually use them every day. Here's what we did differently.</div>
-            </div>
-          </div>
-          <div class="prev-post-list">
-            <div class="prev-post-small">
-              <div class="prev-post-thumb-small" style="background:${colorWithAlpha(state.color,0.06)}">🤖</div>
-              <div class="prev-post-small-body">
-                <div class="prev-post-small-title">The real cost of LLM latency</div>
-                <div class="prev-post-small-meta">5 min read · AI</div>
-              </div>
-            </div>
-            <div class="prev-post-small">
-              <div class="prev-post-thumb-small" style="background:${colorWithAlpha(state.color,0.06)}">📊</div>
-              <div class="prev-post-small-body">
-                <div class="prev-post-small-title">Postgres full-text vs pgvector</div>
-                <div class="prev-post-small-meta">8 min read · Engineering</div>
-              </div>
-            </div>
-            <div class="prev-post-small">
-              <div class="prev-post-thumb-small" style="background:${colorWithAlpha(state.color,0.06)}">💸</div>
-              <div class="prev-post-small-body">
-                <div class="prev-post-small-title">Pricing experiments that worked</div>
-                <div class="prev-post-small-meta">6 min read · Growth</div>
+              <div class="p-feat">
+                <div class="p-feat-icon">🗄️</div>
+                <div class="p-feat-name">Database</div>
+                <div class="p-feat-desc">Drizzle ORM configured with robust schema setups.</div>
               </div>
             </div>
           </div>
         </div>
-        ${previewFooter()}
-      </div>`;
-  }
-
-  function previewMarketing() {
-    return `
-      <div style="background:radial-gradient(ellipse at 50% 0%, ${colorWithAlpha(state.color,0.18)} 0%, #050508 60%);min-height:100vh">
-        ${previewNav()}
-        <div class="prev-hero-marketing">
-          <div class="prev-badge" style="background:${colorWithAlpha(state.color,0.12)};border:1px solid ${colorWithAlpha(state.color,0.3)};color:${state.color}">
-            Now in private beta
-          </div>
-          <h1 class="prev-h1" style="font-size:54px;max-width:600px">
-            The only tool that<br/>
-            <span style="background:linear-gradient(135deg,${state.color},${state.color}88);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent">does X, Y, and Z.</span>
-          </h1>
-          <p class="prev-sub" style="font-size:18px;max-width:440px">Join 2,000+ teams already on the waitlist. We're opening spots in waves — get in early.</p>
-          <div class="prev-waitlist-form">
-            <input class="prev-waitlist-input" type="email" placeholder="your@email.com" />
-            <button class="prev-waitlist-btn" style="background:${state.color}">Join waitlist</button>
-          </div>
-          <div class="prev-marketing-feature-pills">
-            <div class="prev-pill">No credit card</div>
-            <div class="prev-pill">Free tier available</div>
-            <div class="prev-pill">Ship in days, not weeks</div>
+      `,
+      portfolio: `
+        <div class="p-nav">
+          <div class="p-nav-in">
+            <a href="#" class="p-brand">
+              <div class="p-brand-name">{{brand}}</div>
+            </a>
+            <div class="p-nav-links">
+              <a href="#" class="p-nav-link">Work</a>
+              <a href="#" class="p-nav-link">About</a>
+              <a href="#" class="p-nav-link">Contact</a>
+            </div>
           </div>
         </div>
-        ${previewFooter()}
-      </div>`;
-  }
-
-  function previewFooter() {
-    const year = new Date().getFullYear();
-    return `
-      <div class="prev-footer">
-        <div class="prev-footer-logo">${state.name}</div>
-        <div class="prev-footer-links">
-          <a href="#" class="prev-footer-link">Privacy</a>
-          <a href="#" class="prev-footer-link">Terms</a>
-          <a href="#" class="prev-footer-link">Contact</a>
+        <div class="p-sec h-portfolio p-in">
+          <div class="txt">
+            <div class="p-eyebrow">Digital Designer</div>
+            <h1 class="p-h1">Crafting digital experiences that matter.</h1>
+            <p class="p-lead">I am a multidisciplinary designer focusing on UI/UX and motion graphics, helping brands tell their stories.</p>
+            <a href="#" class="p-btn p-btn-p">View My Work</a>
+          </div>
+          <div style="width:300px; height:400px; background:var(--border); border-radius:var(--r-xl);"></div>
         </div>
-        <div class="prev-footer-copy">© ${year} ${state.name}</div>
-      </div>`;
-  }
+      `,
+      agency: `
+        <div class="p-nav">
+          <div class="p-nav-in">
+            <a href="#" class="p-brand">
+              <div class="p-brand-icon" style="border-radius:50%">🏢</div>
+              <div class="p-brand-name">{{brand}}</div>
+            </a>
+            <div class="p-nav-links">
+              <a href="#" class="p-nav-link">Services</a>
+              <a href="#" class="p-nav-link">Case Studies</a>
+            </div>
+            <button class="p-cta">Book a Call</button>
+          </div>
+        </div>
+        <div class="p-sec h-agency p-in-n">
+          <h1 class="p-h1">We scale ambitious brands to the moon.</h1>
+          <p class="p-lead">A full-service digital agency specializing in conversion rate optimization and performance marketing.</p>
+          <div class="p-btns" style="justify-content:center">
+            <a href="#" class="p-btn p-btn-p">Get a Proposal</a>
+          </div>
+        </div>
+      `,
+      ecommerce: `
+        <div class="p-nav">
+          <div class="p-nav-in">
+            <a href="#" class="p-brand">
+              <div class="p-brand-name">{{brand}} Store</div>
+            </a>
+            <div class="p-nav-links">
+              <a href="#" class="p-nav-link">Men</a>
+              <a href="#" class="p-nav-link">Women</a>
+              <a href="#" class="p-nav-link">Accessories</a>
+            </div>
+            <button class="p-cta" style="background:var(--card); color:var(--fg); border:1px solid var(--border)">🛒 Cart (0)</button>
+          </div>
+        </div>
+        <div class="p-sec h-ecomm p-in">
+          <div style="flex:1">
+            <div class="p-eyebrow">New Arrival</div>
+            <h1 class="p-h1">The Fall Collection is here.</h1>
+            <p class="p-lead">Discover our latest premium essentials crafted for comfort and style.</p>
+            <a href="#" class="p-btn p-btn-p">Shop Now</a>
+          </div>
+          <div class="h-ecomm-img"></div>
+        </div>
+      `,
+      content: `
+        <div class="p-nav" style="border:none; background:transparent">
+          <div class="p-nav-in">
+            <a href="#" class="p-brand">
+              <div class="p-brand-name">{{brand}} Blog</div>
+            </a>
+            <div class="p-nav-links">
+              <a href="#" class="p-nav-link">Tech</a>
+              <a href="#" class="p-nav-link">Design</a>
+              <a href="#" class="p-nav-link">Business</a>
+            </div>
+          </div>
+        </div>
+        <div class="p-sec h-content">
+          <div class="h-content-meta">
+            <span>By Jane Doe</span>
+            <span>•</span>
+            <span>Oct 24, 2026</span>
+          </div>
+          <h1 class="p-h1" style="font-size:42px;">The future of web development is composable.</h1>
+          <p class="p-lead">An in-depth look at how component-driven architectures are reshaping the way we build the internet.</p>
+          <div style="width:100%; height:300px; background:var(--muted); border-radius:var(--r); margin:30px 0;"></div>
+          <p class="p-sub" style="font-size:16px; line-height:1.8">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        </div>
+      `,
+      marketing: `
+        <div class="p-nav">
+          <div class="p-nav-in">
+            <a href="#" class="p-brand">
+              <div class="p-brand-name">{{brand}}</div>
+            </a>
+            <div class="p-nav-links">
+              <a href="#" class="p-nav-link">Platform</a>
+              <a href="#" class="p-nav-link">Solutions</a>
+            </div>
+            <button class="p-cta">Request Demo</button>
+          </div>
+        </div>
+        <div class="p-sec h-saas" style="padding:140px 20px;">
+          <div class="p-in-n">
+            <h1 class="p-h1">Grow your audience. Own your data.</h1>
+            <p class="p-lead">The all-in-one marketing platform for creators who want to turn their passion into a sustainable business.</p>
+            <div style="display:flex; gap:10px; max-width:400px; margin:0 auto;">
+              <input type="email" placeholder="Enter your email" style="flex:1; padding:12px 16px; border-radius:8px; border:1px solid var(--border); font-family:var(--ff-sans);" />
+              <button class="p-btn p-btn-p">Subscribe</button>
+            </div>
+          </div>
+        </div>
+      `
+    };
 
-  /* ─── Main render ─── */
-  function render() {
-    updateUrl();
-    renderCode();
+    function renderPreview() {
+      const root = document.getElementById('preview-root');
+      
+      // Update CSS variables
+      root.style.setProperty('--primary', state.color);
+      
+      // Calculate a badge background with opacity based on hex
+      const hex = state.color.replace('#', '');
+      const r = parseInt(hex.substring(0, 2), 16);
+      const g = parseInt(hex.substring(2, 4), 16);
+      const b = parseInt(hex.substring(4, 6), 16);
+      
+      const badgeStyles = \`
+        .p-badge { background: rgba(\${r}, \${g}, \${b}, 0.1) !important; border: 1px solid rgba(\${r}, \${g}, \${b}, 0.25) !important; color: var(--primary) !important; }
+        .p-feat-icon { background: rgba(\${r}, \${g}, \${b}, 0.1) !important; color: var(--primary) !important; }
+      \`;
+      
+      // Get template and inject values
+      let html = templates[state.template].replace(/{{brand}}/g, state.brand);
+      
+      // Add custom styles for the dynamic badge
+      html += \`<style>\${badgeStyles}</style>\`;
 
-    const root = document.getElementById('previewRoot');
-    root.classList.add('fading');
+      root.innerHTML = html;
+    }
 
-    setTimeout(() => {
-      const previews = {
-        saas: previewSaas,
-        portfolio: previewPortfolio,
-        agency: previewAgency,
-        ecommerce: previewEcommerce,
-        content: previewContent,
-        marketing: previewMarketing
-      };
+    // Event Listeners
+    document.querySelectorAll('.type-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+        e.currentTarget.classList.add('active');
+        state.template = e.currentTarget.dataset.tmpl;
+        
+        const root = document.getElementById('preview-root');
+        root.style.opacity = '0';
+        setTimeout(() => {
+          renderPreview();
+          root.style.opacity = '1';
+        }, 150);
+      });
+    });
 
-      root.innerHTML = (previews[state.type] || previewSaas)();
-      root.classList.remove('fading');
+    document.getElementById('brand-name').addEventListener('input', (e) => {
+      state.brand = e.target.value;
+      renderPreview();
+    });
 
-      // Scroll preview back to top on type change
-      root.closest('.preview-inner').scrollTop = 0;
-    }, 120);
-  }
+    document.querySelectorAll('.sw').forEach(sw => {
+      sw.addEventListener('click', (e) => {
+        document.querySelectorAll('.sw').forEach(s => s.classList.remove('active'));
+        e.currentTarget.classList.add('active');
+        state.color = e.currentTarget.dataset.color;
+        renderPreview();
+      });
+    });
 
-  /* ─── Init ─── */
-  render();
-</script>
-
+    // Initial Render
+    renderPreview();
+  </script>
 </body>
 </html>

@@ -6,7 +6,7 @@
 
 Stop rebuilding auth, billing, and storage from scratch every time you start a new project. Launchpad ships that foundation fully wired — you just choose what kind of site you're building and start on the actual product.
 
-[**Purchase Launchpad →**](https://launchpad-checkout.netlify.app/) · [Features](./docs/FEATURES.md) · [Tech Stack](./docs/TECH_STACK.md) · [FAQ](./docs/FAQ.md)
+[**Interactive Demo →**](https://bzdevelopments.github.io/launchpad-showcase/) · [**Purchase Launchpad →**](https://launchpad-checkout.netlify.app/) · [Features](./docs/FEATURES.md) · [Tech Stack](./docs/TECH_STACK.md) · [FAQ](./docs/FAQ.md)
 
 </div>
 
