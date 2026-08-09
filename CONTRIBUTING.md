@@ -1,19 +1,19 @@
 # Contributing
 
-This repository is a **public showcase** for Launchpad, a commercially
-licensed product. It doesn't accept pull requests against product source
-code, because that code isn't hosted here.
+This repository contains the public documentation for Launchpad, a commercially licensed Next.js boilerplate. The full product source code isn't hosted here — it's delivered separately to purchasers.
 
-## What you CAN contribute here
+## What this repo accepts
 
-- **Typo fixes / clarity improvements** to this showcase repo's own docs
-  (README, FAQ, feature breakdown) — open a PR
-- **Questions** — open an issue using the Question template
-- **Feature suggestions** for future Launchpad versions — open a
-  Discussion if enabled, or an issue
+**Documentation improvements** — If you spot an error, an outdated step, or a section that's genuinely unclear, open a PR with the fix. The docs cover real setup steps and real gotchas, so accuracy matters.
 
-## What happens after purchase
+**Questions** — Open an issue if you have a question about the product or the setup that isn't covered in the existing docs.
 
-Once you have access to the full source, any modifications are yours to
-make freely under the license terms — this is your codebase at that
-point, not a shared open-source project requiring upstream contribution.
+**Feature suggestions** — Open a discussion or issue if you have ideas for what a future version of Launchpad should support.
+
+## What this repo doesn't accept
+
+Pull requests against product source code, since that code isn't here. If you've purchased Launchpad and want to suggest a change to the product itself, reach out through [bzdevelopments.me](https://bzdevelopments.me).
+
+## After purchase
+
+Once you have access to the full source code, the codebase is yours to modify under the license terms. There's no upstream contribution required — it's your code at that point.

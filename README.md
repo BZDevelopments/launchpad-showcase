@@ -2,186 +2,136 @@
 
 # ⚡ Launchpad
 
-### The full-stack Next.js starter for whatever you're building next.
+**One codebase. Six production-ready applications.**
 
-**SaaS · Portfolio · Agency · E-commerce · Content · Marketing** — one codebase, six site types, controlled by a single setting.
+Stop rebuilding auth, billing, and storage from scratch every time you start a new project. Launchpad ships that foundation fully wired — you just choose what kind of site you're building and start on the actual product.
 
-[**Get Launchpad →**](#-get-launchpad) · [Live Demo](#-live-demo) · [Feature Tour](#-feature-tour) · [FAQ](#-faq)
+[**Purchase Launchpad →**](https://bzdevelopments.me) · [Features](./docs/FEATURES.md) · [Tech Stack](./docs/TECH_STACK.md) · [FAQ](./docs/FAQ.md)
 
 </div>
 
 ---
 
-## What is this repo?
+## What this repo is
 
-This is the **public showcase** for Launchpad — a production-grade,
-commercially licensed Next.js boilerplate. This repo contains
-documentation, screenshots, and setup previews so you can evaluate it
-before buying. **The full source code is delivered separately** after
-purchase (private repo access or a direct download — see
-[Get Launchpad](#-get-launchpad)).
+This is the **public showcase** for Launchpad. It contains full documentation, architecture breakdowns, and the setup guides you'd get with a purchase — so you can evaluate everything before buying. The full source code is delivered separately via private repository access once you purchase.
 
 ---
 
-## Why Launchpad
+## The problem this solves
 
-Most boilerplates pick one lane: a SaaS starter, or a portfolio theme, or
-an e-commerce kit. You end up buying three different templates for three
-different projects, relearning a new auth setup and a new payment
-integration every time.
+Every new project starts the same way. Two or three days of:
 
-Launchpad is built differently. The hard, easy-to-get-wrong parts —
-auth, billing, storage, email, rate limiting — are built once, correctly,
-and shared across every project type. What changes is a single config
-value:
+- Setting up Google/GitHub OAuth and figuring out why callback URLs don't match
+- Wiring up Stripe webhooks and debugging why subscription status isn't updating
+- Configuring S3 or R2 for file uploads
+- Writing the same rate-limiting middleware you wrote three projects ago
+- Setting up Resend and discovering why emails work fine in testing but fail in production
+
+None of that is your product. That's plumbing.
+
+Launchpad handles all of it. One codebase, with the entire backend infrastructure already assembled, tested, and documented. The only thing you change to get a different kind of application is a single line in the config:
 
 ```ts
 // src/user-control/site-config.ts
-siteType: "saas", // or "portfolio" | "agency" | "ecommerce" | "content" | "marketing"
+siteType: "saas"        // or "portfolio" | "agency" | "ecommerce" | "content" | "marketing"
 ```
 
-Pick your type, toggle the dashboard modules you need, and you have a
-real, working application — not a scaffold you have to finish building.
-
 ---
 
-## 🎯 Who this is for
+## The six site types
 
-- **Indie hackers** launching a SaaS MVP who don't want to rebuild auth
-  and Stripe billing for the fifth time
-- **Freelancers/agencies** who need a portfolio or client site with a
-  working contact-form-to-inbox pipeline, not just static HTML
-- **Anyone selling products online** who wants real cart + checkout +
-  order tracking without duct-taping together three plugins
-- **Builders shipping an AI-powered product** who want streaming chat,
-  image generation, and RAG wired up correctly from day one — verified
-  against the current AI SDK v5 API, not a stale tutorial
-
----
-
-## 🧩 Feature Tour
-
-### One engine, six front doors
-
-| Site Type | What you get on day one |
+| Type | What you get immediately |
 |---|---|
-| 🚀 **SaaS** | Hero, pricing tiers, subscription billing, AI dashboard |
-| 🎨 **Portfolio** | Work showcase, project case studies, no forced auth |
-| 🏢 **Agency** | Services, case studies, lead-capturing contact form |
-| 🛒 **E-commerce** | Product catalog, cart, one-time checkout, order history |
-| ✍️ **Content** | Blog-first homepage, post editor, newsletter capture |
-| 📣 **Marketing** | Single-page pitch, waitlist, zero auth required |
+| **`saas`** | Hero, feature grid, pricing tiers with monthly/yearly toggle, subscription billing, AI-powered dashboard |
+| **`portfolio`** | Project showcase grid loaded from your database, case study pages, contact form |
+| **`agency`** | Services layout, case studies grid, lead-capture contact form, leads inbox in the dashboard |
+| **`ecommerce`** | Product catalog, shopping cart, one-time Stripe checkout, order history |
+| **`content`** | Blog-first homepage, Markdown editor, draft/published states, newsletter capture |
+| **`marketing`** | Single-page product pitch, waitlist form with email capture to database |
 
-### The engine underneath (same for every type)
-
-- **Authentication** — Better Auth: Email/Password, Google, GitHub, Magic
-  Link, email verification, password reset, account deletion — all
-  wired, not stubbed
-- **Payments** — Stripe *and* LemonSqueezy for subscriptions, plus
-  separate one-time-purchase checkout for the shop module
-- **AI (optional module)** — Vercel AI SDK v5 streaming chat, image
-  generation, and a real RAG pipeline (pgvector + chunking + embeddings)
-- **Database** — PostgreSQL + Drizzle ORM, full relational schema across
-  every module
-- **Storage** — Cloudflare R2 or AWS S3, presigned uploads
-- **Email** — Resend, with auth emails, contact notifications, and order
-  confirmations already templated
-- **Security** — rate limiting (Redis + in-memory fallback), CSP
-  headers, CSRF protection, role-gated admin panel
-- **Module-level access control** — disabled features are actually
-  disabled (404'd at the middleware level), not just hidden from the nav
+Each type has genuinely different homepage components and database tables, not just a reskinned version of the same layout.
 
 ---
 
-## 🖥️ Live Demo
+## The shared engine
 
-> Replace this section with your actual deployed demo link(s) once live —
-> e.g. one demo per site type, or a single demo with a type-switcher note.
+No matter which site type you pick, the same backend runs underneath:
 
-- 🚀 SaaS demo: `https://repositories.bzdevelopments.me/launchpad`
-- 🎨 Portfolio demo: `https://repositories.bzdevelopments.me/launchpad`
-- 🛒 E-commerce demo: `https://repositories.bzdevelopments.me/launchpad`
+**Authentication** — Better Auth with Email/Password, Google, GitHub, and Magic Link. Email verification, password reset, and account deletion flows are all implemented, not just stubbed. Session handling works correctly with Next.js Server Components and Server Actions.
 
-*(Demo login: `demo@example.com` / `demo1234` — read-only where applicable)*
+**Payments** — Stripe and LemonSqueezy both supported for recurring subscriptions. The webhook handlers correctly handle Stripe's current API version, including the `current_period_end` change that moved to the subscription item level. The e-commerce module uses a separate one-time Stripe Checkout flow.
 
----
+**AI** — Vercel AI SDK v5. Streaming chat, image generation via OpenAI, and a full RAG pipeline backed by pgvector with HNSW indexing. The implementation uses the current v5 message shape (`UIMessage` with `parts`), not the older v4 pattern that most tutorials still show.
 
-## 📸 Screenshots
+**Database** — Drizzle ORM on PostgreSQL. Pre-written schemas for users, sessions, subscriptions, AI usage tracking, file uploads, blog posts, products, orders, project portfolios, and contact leads.
 
-> Add real screenshots to `/assets` and reference them here before publishing.
+**Storage** — Cloudflare R2 or AWS S3. File uploads are handled with presigned URLs generated server-side, so uploaded files go directly from the browser to the bucket without passing through your server.
 
-| Landing (SaaS) | Dashboard | AI Chat |
-|---|---|---|
-| ![landing](./assets/screenshot-landing.png) | ![dashboard](./assets/screenshot-dashboard.png) | ![chat](./assets/screenshot-chat.png) |
+**Email** — Resend. Auth emails, contact notifications, and order confirmations are all templated and ready. The docs cover the specific Resend gotcha around `onboarding@resend.dev` that catches almost everyone.
 
-See [docs/FEATURES.md](./docs/FEATURES.md) for the full per-site-type
-breakdown of exactly what's included versus what you'd still build
-yourself.
+**Security** — Rate limiting (Upstash Redis with automatic in-memory fallback), Content Security Policy headers, CSRF protection via Better Auth. Disabled modules are actually blocked at the middleware level — page routes and API routes both return 404, not just hidden from the nav.
 
 ---
 
-## 🛠️ Tech Stack
+## Dashboard modules
 
-Next.js 15 (App Router) · TypeScript (strict) · Tailwind CSS v4 ·
-Better Auth · Drizzle ORM · PostgreSQL · Vercel AI SDK v5 · Stripe ·
-LemonSqueezy · Resend · Upstash Redis · Cloudflare R2 / AWS S3 ·
-Framer Motion
+The dashboard adapts to what you've enabled. Each module is an independent toggle:
 
-See [docs/TECH_STACK.md](./docs/TECH_STACK.md) for full version details
-and why each choice was made.
+```ts
+features: {
+  modules: {
+    ai: true,       // Chat, Image Lab, RAG Knowledge Base
+    shop: false,    // Products, cart, one-time checkout, orders
+    content: false, // Blog post editor
+    leads: false,   // Contact form submissions inbox
+    projects: false // Portfolio/case study manager
+  }
+}
+```
+
+A disabled module contributes zero routes, zero sidebar entries, and zero API endpoints to your application.
 
 ---
 
-## 💰 Get Launchpad
+## Documentation
 
-| | |
+| Guide | What's covered |
 |---|---|
-| **License** | Unlimited personal + client projects |
-| **What you get** | Full source (94+ files), setup docs, QA checklist |
-| **Support** | Setup docs cover Google/GitHub OAuth, Stripe/LemonSqueezy webhooks, DB pooling, and every gotcha found during real-world testing |
-
-👉 **[Purchase / request access here]** — replace with your Gumroad,
-Lemon Squeezy storefront, or DM/contact link.
-
----
-
-## ❓ FAQ
-
-*(See [docs/FAQ.md](./docs/FAQ.md) for the extended FAQ — licensing,
-demo access, support, and more.)*
-
-**Is this a SaaS template with extra pages bolted on, or a real
-multi-purpose starter?**
-Each site type has genuinely different homepage components and,
-where needed, its own database tables and CRUD routes (products/orders
-for e-commerce, posts for a blog, leads for a contact form). Nothing is
-a reskinned SaaS demo.
-
-**Do I need to know all six site types to use one?**
-No — you pick one `siteType`, and only that type's pages and dashboard
-modules are active. Everything else stays dormant.
-
-**What if I disable a module — is it really gone?**
-Yes. Disabled modules are blocked at the middleware level (page routes
-and API routes both return 404), not just hidden from navigation.
-
-**Which AI models does it support?**
-OpenAI, Anthropic, and Google via a single provider switch in config.
-Image generation uses OpenAI's current model. Embeddings for the
-Knowledge Base/RAG feature use OpenAI's embedding model.
-
-**Do I need to already own a domain to test emails?**
-No — Resend's default testing address works immediately for your own
-inbox. The docs explain exactly when and how to verify a real domain
-before onboarding real users.
-
-**Is there a free trial or a demo I can click through first?**
-See [Live Demo](#-live-demo) above.
+| [FEATURES.md](./docs/FEATURES.md) | Exactly what's included per site type, and what you'd build on top |
+| [TECH_STACK.md](./docs/TECH_STACK.md) | Every library choice explained, with the reasoning behind it |
+| [ENVIRONMENT_VARIABLES.md](./docs/ENVIRONMENT_VARIABLES.md) | Every environment variable, what it does, and how to get it |
+| [PAYMENT_SETUP.md](./docs/PAYMENT_SETUP.md) | Stripe and LemonSqueezy configuration, step by step |
+| [RAG_SETUP.md](./docs/RAG_SETUP.md) | How the Knowledge Base and RAG pipeline works |
+| [DEPLOYMENT_CHECKLIST.md](./docs/DEPLOYMENT_CHECKLIST.md) | What to verify before going live |
+| [QA_CHECKLIST.md](./docs/QA_CHECKLIST.md) | End-to-end smoke test for every module |
 
 ---
 
-<div align="center">
+## Tech stack
 
-**[⬆ Back to top](#-launchpad)**
+Next.js 15 (App Router) · TypeScript strict mode · Tailwind CSS v4 · Better Auth · Drizzle ORM · PostgreSQL · Vercel AI SDK v5 · Stripe · LemonSqueezy · Resend · Upstash Redis · Cloudflare R2 / AWS S3 · Framer Motion
 
-</div>
+Full reasoning behind every choice is in [TECH_STACK.md](./docs/TECH_STACK.md).
+
+---
+
+## What you get when you purchase
+
+- Complete Next.js 15 source code
+- All documentation files included in this repo
+- QA checklist to verify every module end-to-end before launch
+- License for unlimited personal and client projects
+- All future updates
+
+**[Purchase Launchpad →](https://bzdevelopments.me)**
+
+---
+
+## License
+
+The source code delivered with Launchpad is licensed for unlimited use in personal and client projects. You cannot redistribute or resell the source code as a template or starter kit.
+
+This showcase repository (docs and architecture guides) is public. Share or link to it freely.
+
+Copyright (c) 2026 BZDevelopments

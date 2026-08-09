@@ -1,6 +1,55 @@
+node_modules/
+.pnp
+.pnp.js
+
+.next/
+out/
+build/
+dist/
+
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
 .DS_Store
 .DS_Store?
 ._*
 Thumbs.db
-*.log
-node_modules/
+
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+
+*.tsbuildinfo
+next-env.d.ts
+
+.turbo
+.vercel
+
+# ─────────────────────────────────────────────────────────────────────────────
+# This is the PUBLIC showcase repository.
+# The Launchpad product source code does not belong here.
+# If you copied source files into this directory locally (for reference),
+# the entries below prevent them from being committed.
+# ─────────────────────────────────────────────────────────────────────────────
+src/
+AGENTS.md
+drizzle/
+drizzle.config.ts
+eslint.config.mjs
+next.config.ts
+next-env.d.ts
+package.json
+pnpm-lock.yaml
+pnpm-workspace.yaml
+postcss.config.mjs
+scripts/
+tsconfig.json
+public/
