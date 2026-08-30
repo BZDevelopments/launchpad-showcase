@@ -12,6 +12,16 @@ Stop rebuilding auth, billing, and storage from scratch every time you start a n
 
 ---
 
+## Preview
+
+> Six site types. One codebase. All from a single config change.
+
+| SaaS hero | Portfolio type | Feature grid |
+|:---:|:---:|:---:|
+| !["Ship your product, not your plumbing" hero](./assets/preview-hero.png) | ![Portfolio site type homepage](./assets/preview-portfolio.png) | !["Everything you need to ship" features grid](./assets/preview-features.png) |
+
+---
+
 ## What this repo is
 
 This is the **public showcase** for Launchpad. It contains full documentation, architecture breakdowns, and the setup guides you'd get with a purchase — so you can evaluate everything before buying. The full source code is delivered separately via private repository access once you purchase.
@@ -124,7 +134,7 @@ Full reasoning behind every choice is in [TECH_STACK.md](./docs/TECH_STACK.md).
 - License for unlimited personal and client projects
 - All future updates
 
-**[Purchase Launchpad →](https://launchpad-checkout.netlify.app/)**
+**[Purchase Launchpad — $64.99 →](https://launchpad-checkout.netlify.app/)**
 
 ---
 
