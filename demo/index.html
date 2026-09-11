@@ -213,6 +213,42 @@
     .post-card:hover .post-title { color:var(--primary); }
     .post-exc { font-size:14px; color:var(--muted-fg); margin-bottom:8px; }
     .post-date { font-size:12px; color:var(--muted-fg); }
+
+    /* Features Section */
+    .p-feat-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:20px; }
+    .p-feat-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px; transition:box-shadow .2s; }
+    .p-feat-card:hover { box-shadow:0 10px 25px rgba(0,0,0,0.08); }
+    .p-feat-icon { width:40px; height:40px; border-radius:10px; background:rgba(184,115,51,.1); color:var(--primary); display:flex; align-items:center; justify-content:center; margin-bottom:16px; font-size:18px; }
+    .p-feat-title { font-size:16px; font-weight:600; color:var(--fg); margin-bottom:6px; }
+    .p-feat-desc { font-size:13px; color:var(--muted-fg); line-height:1.6; }
+
+    /* Stats Section */
+    .p-stats-sec { border-top:1px solid var(--border); border-bottom:1px solid var(--border); background:var(--muted); padding:64px 24px; }
+    .p-stats-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; text-align:center; }
+    @media(max-width:768px){ .p-stats-grid { grid-template-columns:repeat(2,1fr); } }
+    .p-stat-val { font-family:var(--ff-display); font-size:36px; font-weight:700; color:var(--fg); line-height:1; margin-bottom:6px; }
+    .p-stat-lbl { font-size:13px; color:var(--muted-fg); }
+
+    /* Pricing Section */
+    .p-price-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+    @media(max-width:850px){ .p-price-grid { grid-template-columns:1fr; } }
+    .p-price-card { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:32px; display:flex; flex-direction:column; position:relative; }
+    .p-price-card.featured { border-color:var(--primary); box-shadow:0 15px 35px rgba(184,115,51,.15); }
+    .p-price-badge { position:absolute; top:-12px; right:24px; background:var(--primary); color:white; font-size:11px; font-weight:600; padding:3px 12px; border-radius:100px; }
+    .p-price-val { font-size:38px; font-weight:700; color:var(--fg); margin:16px 0; font-family:var(--ff-display); }
+    .p-price-val span { font-size:14px; font-weight:400; color:var(--muted-fg); font-family:var(--ff-sans); }
+    .p-check-item { display:flex; align-items:center; gap:10px; font-size:13px; color:var(--muted-fg); margin-bottom:12px; }
+    .p-check-icon { width:16px; height:16px; color:var(--primary); flex-shrink:0; }
+
+    /* CTA Section */
+    .p-cta-wrap { margin:0 auto; max-width:768px; border-radius:24px; border:1px solid rgba(184,115,51,.25); background:rgba(184,115,51,.05); padding:48px 32px; text-align:center; }
+
+    /* Footer */
+    .p-footer { border-top:1px solid var(--border); background:var(--muted); padding:64px 24px 32px; }
+    .p-footer-in { max-width:1152px; margin:0 auto; }
+    .p-footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:40px; margin-bottom:48px; }
+    @media(max-width:768px){ .p-footer-grid { grid-template-columns:1fr; gap:24px; } }
+    .p-footer-bot { border-top:1px solid var(--border); padding-top:28px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; }
   </style>
 </head>
 <body>
@@ -521,13 +557,14 @@
       let navLinks = '';
       let actions = '';
       
-      const themeBtn = '<button class="p-theme-toggle">☀️</button>';
+      const themeBtn = '<button class="p-theme-toggle" onclick="toggleTheme()" title="Toggle appearance">☀️</button>';
       
       if (type === 'saas' || type === 'marketing') {
         navLinks = `
-          <a href="#" class="p-nav-link">Features</a>
-          <a href="#" class="p-nav-link">Pricing</a>
+          <a href="#features" class="p-nav-link">Features</a>
+          <a href="#pricing" class="p-nav-link">Pricing</a>
           <a href="#" class="p-nav-link">Docs</a>
+          <a href="#" class="p-nav-link">Blog</a>
         `;
         actions = `
           <a href="#" class="p-btn-ghost p-btn-sm">Sign in</a>
@@ -535,7 +572,7 @@
         `;
       } else if (type === 'portfolio') {
         navLinks = `
-          <a href="#" class="p-nav-link">Work</a>
+          <a href="#work" class="p-nav-link">Work</a>
           <a href="#" class="p-nav-link">About</a>
           <a href="#" class="p-nav-link">Contact</a>
         `;
@@ -544,31 +581,31 @@
         `;
       } else if (type === 'agency') {
         navLinks = `
-          <a href="#" class="p-nav-link">Services</a>
-          <a href="#" class="p-nav-link">Case Studies</a>
+          <a href="#services" class="p-nav-link">Services</a>
+          <a href="#work" class="p-nav-link">Case Studies</a>
+          <a href="#" class="p-nav-link">About</a>
         `;
         actions = `
-          <a href="#" class="p-btn-p p-btn-sm">Get in touch</a>
+          <a href="#" class="p-btn-p p-btn-sm">Start a project</a>
         `;
       } else if (type === 'ecommerce') {
         navLinks = `
-          <a href="#" class="p-nav-link">Men</a>
-          <a href="#" class="p-nav-link">Women</a>
-          <a href="#" class="p-nav-link">Accessories</a>
+          <a href="#shop" class="p-nav-link">All Products</a>
+          <a href="#shop" class="p-nav-link">Apparel</a>
+          <a href="#shop" class="p-nav-link">Gear</a>
         `;
         actions = `
-          <a href="#" class="p-btn-ghost p-btn-sm">Cart</a>
-          <a href="#" class="p-btn-ghost p-btn-sm">Sign in</a>
-          <a href="#" class="p-btn-p p-btn-sm">Get started</a>
+          <a href="#" class="p-btn-ghost p-btn-sm">Cart (0)</a>
+          <a href="#" class="p-btn-p p-btn-sm">Shop Now</a>
         `;
       } else if (type === 'content') {
         navLinks = `
-          <a href="#" class="p-nav-link">Tech</a>
-          <a href="#" class="p-nav-link">Design</a>
-          <a href="#" class="p-nav-link">Business</a>
+          <a href="#posts" class="p-nav-link">Articles</a>
+          <a href="#" class="p-nav-link">Topics</a>
+          <a href="#" class="p-nav-link">Newsletter</a>
         `;
         actions = `
-          <a href="#" class="p-btn-p p-btn-sm">Get in touch</a>
+          <a href="#" class="p-btn-p p-btn-sm">Subscribe</a>
         `;
       }
 
@@ -576,7 +613,9 @@
         <div class="p-nav">
           <div class="p-nav-in">
             <a href="#" class="p-brand">
-              <div class="p-brand-icon">+</div>
+              <div class="p-brand-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/></svg>
+              </div>
               <div class="p-brand-name">{{brand}}</div>
             </a>
             <div class="p-nav-links" style="display:flex">
@@ -591,230 +630,510 @@
       `;
     }
 
+    function getFooterHtml() {
+      return `
+        <footer class="p-footer">
+          <div class="p-footer-in">
+            <div class="p-footer-grid">
+              <div>
+                <div class="p-brand" style="margin-bottom:12px;">
+                  <div class="p-brand-icon">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/></svg>
+                  </div>
+                  <span class="p-brand-name">{{brand}}</span>
+                </div>
+                <p style="font-size:13px; color:var(--muted-fg); max-width:280px; line-height:1.6;">Production Next.js 15 starter. Ships with Better Auth, dual payments, pgvector AI Studio, and 6 business engines.</p>
+              </div>
+              <div>
+                <div style="font-size:13px; font-weight:600; color:var(--fg); margin-bottom:12px;">Product</div>
+                <div style="display:flex; flex-direction:column; gap:8px; font-size:13px; color:var(--muted-fg);">
+                  <a href="#features" style="color:inherit; text-decoration:none;">Features</a>
+                  <a href="#pricing" style="color:inherit; text-decoration:none;">Pricing</a>
+                  <a href="#" style="color:inherit; text-decoration:none;">Documentation</a>
+                  <a href="#" style="color:inherit; text-decoration:none;">Changelog</a>
+                </div>
+              </div>
+              <div>
+                <div style="font-size:13px; font-weight:600; color:var(--fg); margin-bottom:12px;">Resources</div>
+                <div style="display:flex; flex-direction:column; gap:8px; font-size:13px; color:var(--muted-fg);">
+                  <a href="#" style="color:inherit; text-decoration:none;">Blog</a>
+                  <a href="#" style="color:inherit; text-decoration:none;">Components</a>
+                  <a href="#" style="color:inherit; text-decoration:none;">Roadmap</a>
+                  <a href="#" style="color:inherit; text-decoration:none;">Community</a>
+                </div>
+              </div>
+              <div>
+                <div style="font-size:13px; font-weight:600; color:var(--fg); margin-bottom:12px;">Legal</div>
+                <div style="display:flex; flex-direction:column; gap:8px; font-size:13px; color:var(--muted-fg);">
+                  <a href="#" style="color:inherit; text-decoration:none;">Privacy Policy</a>
+                  <a href="#" style="color:inherit; text-decoration:none;">Terms of Service</a>
+                  <a href="#" style="color:inherit; text-decoration:none;">Security Audits</a>
+                </div>
+              </div>
+            </div>
+            <div class="p-footer-bot">
+              <div style="font-size:13px; color:var(--muted-fg);">© 2026 {{brand}}. All rights reserved.</div>
+              <div style="display:flex; gap:16px; font-size:13px; color:var(--muted-fg);">
+                <a href="#" style="color:inherit; text-decoration:none;">Twitter / X</a>
+                <a href="#" style="color:inherit; text-decoration:none;">GitHub</a>
+                <a href="#" style="color:inherit; text-decoration:none;">Discord</a>
+              </div>
+            </div>
+          </div>
+        </footer>
+      `;
+    }
+
     const templates = {
       saas: `
         ${getNavHtml('saas')}
+        <!-- Hero -->
         <div class="p-sec h-saas">
           <div class="h-saas-bg"></div>
           <div class="p-in-m" style="position:relative; z-index:1;">
-            <div class="p-badge">🚀 Production-ready in minutes</div>
+            <div class="p-badge">✨ Production-ready in minutes</div>
             <h1 class="p-h1">Ship your product, <span style="font-style:italic; color:var(--primary)">not your plumbing</span></h1>
             <p class="p-lead">The ultimate boilerplate with authentication, database, billing, and email pre-configured. Start building your product immediately.</p>
             <div class="p-btns" style="justify-content:center">
-              <a href="#" class="p-btn p-btn-p">Get started →</a>
-              <a href="#" class="p-btn p-btn-outline">See what's included</a>
+              <a href="#" class="p-btn p-btn-p">Start building for free →</a>
+              <a href="#features" class="p-btn p-btn-outline">See what's included</a>
             </div>
+            <p style="margin-top:20px; font-size:13px; color:var(--muted-fg);">No credit card required · Deploy in minutes</p>
           </div>
           <div class="term-box" style="position:relative; z-index:1;">
             <div class="term-bar">
-              <div style="font-family:var(--ff-mono); font-size:12px; color:var(--muted-fg)">terminal</div>
+              <div class="wm"><span class="wm-dot" style="background:#ef4444"></span><span class="wm-dot" style="background:#eab308"></span><span class="wm-dot" style="background:#22c55e"></span></div>
+              <div style="font-family:var(--ff-mono); font-size:11px; color:var(--muted-fg); margin-left:6px;">terminal</div>
             </div>
             <div class="term-body">
               <div><span style="color:var(--primary)">$</span> <span style="color:var(--fg)">npm install</span></div>
               <div>✓ Auth, billing, and AI wired up...</div>
               <div>✓ Configuring your dashboard...</div>
               <div style="color:#22c55e">✓ Ready! Edit site-config.ts to make it yours.</div>
-              <div style="margin-top:16px;"><span style="color:var(--primary)">$</span> <span style="color:var(--fg)">npm run dev</span></div>
+              <div style="margin-top:14px;"><span style="color:var(--primary)">$</span> <span style="color:var(--fg)">npm run dev</span></div>
               <div style="color:#22c55e">▶ Local: http://localhost:3000</div>
             </div>
           </div>
         </div>
+
+        <!-- Features Section -->
+        <div class="p-sec" id="features" style="background:var(--muted); padding-top:96px; padding-bottom:96px;">
+          <div class="p-in">
+            <div style="text-align:center; margin-bottom:56px;">
+              <div class="p-eyebrow">What's included</div>
+              <h2 class="p-h2">Everything you need to ship.<br>Nothing you don't.</h2>
+            </div>
+            <div class="p-feat-grid">
+              <div class="p-feat-card">
+                <div class="p-feat-icon">🧠</div>
+                <div class="p-feat-title">AI-Native</div>
+                <div class="p-feat-desc">Streaming chat, image generation, and RAG — pre-wired for OpenAI, Anthropic, and Google. Fully optional.</div>
+              </div>
+              <div class="p-feat-card">
+                <div class="p-feat-icon">🔒</div>
+                <div class="p-feat-title">Complete Auth</div>
+                <div class="p-feat-desc">Better Auth with Google, GitHub, Magic Links, and email/password. Session management done right.</div>
+              </div>
+              <div class="p-feat-card">
+                <div class="p-feat-icon">🗄️</div>
+                <div class="p-feat-title">Type-Safe Database</div>
+                <div class="p-feat-desc">Drizzle ORM + PostgreSQL, ready for whichever modules you turn on — SaaS, shop, content, or all three.</div>
+              </div>
+              <div class="p-feat-card">
+                <div class="p-feat-icon">💳</div>
+                <div class="p-feat-title">Dual Payments</div>
+                <div class="p-feat-desc">Stripe and LemonSqueezy for recurring subscriptions, plus one-time checkout for digital products.</div>
+              </div>
+              <div class="p-feat-card">
+                <div class="p-feat-icon">🛡️</div>
+                <div class="p-feat-title">Security First</div>
+                <div class="p-feat-desc">CSRF protection, rate limiting, CSP headers, HTTP-only cookies, role-based access control.</div>
+              </div>
+              <div class="p-feat-card">
+                <div class="p-feat-icon">⚡</div>
+                <div class="p-feat-title">Fast By Default</div>
+                <div class="p-feat-desc">Next.js 15 App Router with edge middleware and a production-optimized deployment configuration.</div>
+              </div>
+              <div class="p-feat-card">
+                <div class="p-feat-icon">☁️</div>
+                <div class="p-feat-title">Cloud Storage</div>
+                <div class="p-feat-desc">Cloudflare R2 or AWS S3 with presigned URLs — your server never touches raw bytes.</div>
+              </div>
+              <div class="p-feat-card">
+                <div class="p-feat-icon">⚙️</div>
+                <div class="p-feat-title">One Config File</div>
+                <div class="p-feat-desc">Pick your site type, toggle modules, change branding — all controlled from site-config.ts.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Social Proof Stats -->
+        <div class="p-stats-sec">
+          <div class="p-in">
+            <div class="p-stats-grid">
+              <div>
+                <div class="p-stat-val">< 5 min</div>
+                <div class="p-stat-lbl">Time to first deploy</div>
+              </div>
+              <div>
+                <div class="p-stat-val">100%</div>
+                <div class="p-stat-lbl">TypeScript coverage</div>
+              </div>
+              <div>
+                <div class="p-stat-val">A+</div>
+                <div class="p-stat-lbl">Security headers grade</div>
+              </div>
+              <div>
+                <div class="p-stat-val">6</div>
+                <div class="p-stat-lbl">Site types supported</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pricing Section -->
+        <div class="p-sec" id="pricing">
+          <div class="p-in">
+            <div style="text-align:center; margin-bottom:56px;">
+              <div class="p-eyebrow">Pricing Plans</div>
+              <h2 class="p-h2">Simple, transparent pricing</h2>
+              <p class="p-lead">Start building for free, upgrade when you launch your product.</p>
+            </div>
+            <div class="p-price-grid">
+              <div class="p-price-card">
+                <div style="font-size:18px; font-weight:600; color:var(--fg)">Hobby</div>
+                <p style="font-size:13px; color:var(--muted-fg); margin-top:4px;">For testing and prototyping</p>
+                <div class="p-price-val">$0 <span>/ month</span></div>
+                <div style="margin-bottom:28px; flex:1;">
+                  <div class="p-check-item"><span>✓</span> 1 project</div>
+                  <div class="p-check-item"><span>✓</span> Better Auth email/password</div>
+                  <div class="p-check-item"><span>✓</span> Community support</div>
+                </div>
+                <a href="#" class="p-btn p-btn-outline" style="justify-content:center">Start Free</a>
+              </div>
+              <div class="p-price-card featured">
+                <div class="p-price-badge">POPULAR</div>
+                <div style="font-size:18px; font-weight:600; color:var(--fg)">Pro</div>
+                <p style="font-size:13px; color:var(--muted-fg); margin-top:4px;">For production SaaS businesses</p>
+                <div class="p-price-val" style="color:var(--primary)">$29 <span>/ month</span></div>
+                <div style="margin-bottom:28px; flex:1;">
+                  <div class="p-check-item"><span>✓</span> Unlimited projects</div>
+                  <div class="p-check-item"><span>✓</span> Stripe & LemonSqueezy billing</div>
+                  <div class="p-check-item"><span>✓</span> AI studio & pgvector RAG</div>
+                  <div class="p-check-item"><span>✓</span> Priority Discord support</div>
+                </div>
+                <a href="#" class="p-btn p-btn-p" style="justify-content:center">Get Started →</a>
+              </div>
+              <div class="p-price-card">
+                <div style="font-size:18px; font-weight:600; color:var(--fg)">Lifetime</div>
+                <p style="font-size:13px; color:var(--muted-fg); margin-top:4px;">One-time payment, forever access</p>
+                <div class="p-price-val">$199 <span>one-time</span></div>
+                <div style="margin-bottom:28px; flex:1;">
+                  <div class="p-check-item"><span>✓</span> All Pro features included</div>
+                  <div class="p-check-item"><span>✓</span> Lifetime repo updates</div>
+                  <div class="p-check-item"><span>✓</span> Commercial agency license</div>
+                </div>
+                <a href="#" class="p-btn p-btn-outline" style="justify-content:center">Buy Lifetime</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="p-sec" style="padding-top:0;">
+          <div class="p-in">
+            <div class="p-cta-wrap">
+              <h2 class="p-h2" style="font-size:32px;">Ready to build something great?</h2>
+              <p class="p-lead" style="margin-bottom:28px;">Start today. No boilerplate headaches, no wasted weekends.</p>
+              <a href="#" class="p-btn p-btn-p">Get started for free →</a>
+            </div>
+          </div>
+        </div>
+        ${getFooterHtml()}
       `,
       portfolio: `
         ${getNavHtml('portfolio')}
-        <div class="p-sec">
+        <div class="p-sec" style="padding-top:140px; padding-bottom:96px;">
           <div class="p-in-m" style="text-align:center;">
-            <div class="p-eyebrow">Digital Designer</div>
+            <div class="p-eyebrow">Digital Designer & Engineer</div>
             <h1 class="p-h1">{{brand}}</h1>
-            <p class="p-lead" style="max-width:600px; margin:0 auto 32px auto;">I am a multidisciplinary designer focusing on UI/UX and motion graphics, helping brands tell their stories.</p>
+            <p class="p-lead" style="max-width:620px; margin:0 auto 32px auto;">Multidisciplinary designer and engineer building clean, high-performance digital products and design systems.</p>
             <div class="p-btns" style="justify-content:center">
-              <a href="#" class="p-btn p-btn-p">View my work</a>
+              <a href="#work" class="p-btn p-btn-p">View selected work ↓</a>
               <a href="#" class="p-btn p-btn-outline">Get in touch</a>
             </div>
           </div>
         </div>
         
-        <div class="p-sec" style="padding-top:0">
+        <div class="p-sec" id="work" style="padding-top:0">
           <div class="p-in">
-            <h2 class="p-h2" style="font-size:24px; margin-bottom:40px;">Selected work</h2>
+            <h2 class="p-h2" style="font-size:26px; margin-bottom:36px;">Selected projects</h2>
             <div class="port-grid">
               <a href="#" class="port-card">
-                <div class="port-img">A</div>
+                <div class="port-img" style="background:linear-gradient(135deg, rgba(184,115,51,.2), rgba(30,27,25,1)); opacity:1; color:var(--primary);">⚡</div>
                 <div class="port-info">
-                  <div class="port-title">Acme Rebrand</div>
-                  <div class="port-desc">A complete visual identity overhaul for a leading tech firm.</div>
+                  <div class="port-title">Acme Brand & Design System</div>
+                  <div class="port-desc">A complete design token architecture and component library in Next.js 15 and Tailwind.</div>
+                  <div style="display:flex; gap:6px; margin-top:12px;">
+                    <span style="font-size:10px; background:var(--muted); padding:3px 8px; border-radius:100px; color:var(--muted-fg);">Next.js 15</span>
+                    <span style="font-size:10px; background:var(--muted); padding:3px 8px; border-radius:100px; color:var(--muted-fg);">Tailwind</span>
+                    <span style="font-size:10px; background:var(--muted); padding:3px 8px; border-radius:100px; color:var(--muted-fg);">Drizzle</span>
+                  </div>
                 </div>
               </a>
               <a href="#" class="port-card">
-                <div class="port-img">O</div>
+                <div class="port-img" style="background:linear-gradient(135deg, rgba(14,165,233,.2), rgba(30,27,25,1)); opacity:1; color:#0ea5e9;">🌐</div>
                 <div class="port-info">
-                  <div class="port-title">Orbit Mobile App</div>
-                  <div class="port-desc">UI/UX design for a personal finance tracking application.</div>
+                  <div class="port-title">Orbit Financial Platform</div>
+                  <div class="port-desc">Real-time wealth management app featuring instant settlements and biometrics.</div>
+                  <div style="display:flex; gap:6px; margin-top:12px;">
+                    <span style="font-size:10px; background:var(--muted); padding:3px 8px; border-radius:100px; color:var(--muted-fg);">Better Auth</span>
+                    <span style="font-size:10px; background:var(--muted); padding:3px 8px; border-radius:100px; color:var(--muted-fg);">PostgreSQL</span>
+                  </div>
+                </div>
+              </a>
+              <a href="#" class="port-card">
+                <div class="port-img" style="background:linear-gradient(135deg, rgba(16,185,129,.2), rgba(30,27,25,1)); opacity:1; color:#10b981;">🧠</div>
+                <div class="port-info">
+                  <div class="port-title">VectorForge RAG Engine</div>
+                  <div class="port-desc">Knowledge management studio processing 100k+ documents with pgvector HNSW indexing.</div>
+                  <div style="display:flex; gap:6px; margin-top:12px;">
+                    <span style="font-size:10px; background:var(--muted); padding:3px 8px; border-radius:100px; color:var(--muted-fg);">pgvector</span>
+                    <span style="font-size:10px; background:var(--muted); padding:3px 8px; border-radius:100px; color:var(--muted-fg);">AI SDK v5</span>
+                  </div>
+                </div>
+              </a>
+              <a href="#" class="port-card">
+                <div class="port-img" style="background:linear-gradient(135deg, rgba(139,92,246,.2), rgba(30,27,25,1)); opacity:1; color:#8b5cf6;">📐</div>
+                <div class="port-info">
+                  <div class="port-title">StreamLine Protocol</div>
+                  <div class="port-desc">High-throughput event ingestion infrastructure handling 250k messages per second.</div>
+                  <div style="display:flex; gap:6px; margin-top:12px;">
+                    <span style="font-size:10px; background:var(--muted); padding:3px 8px; border-radius:100px; color:var(--muted-fg);">Upstash Redis</span>
+                    <span style="font-size:10px; background:var(--muted); padding:3px 8px; border-radius:100px; color:var(--muted-fg);">TypeScript</span>
+                  </div>
                 </div>
               </a>
             </div>
           </div>
         </div>
+        ${getFooterHtml()}
       `,
       agency: `
         ${getNavHtml('agency')}
-        <div class="p-sec" style="text-align:center;">
+        <div class="p-sec" style="text-align:center; padding-top:140px; padding-bottom:96px;">
           <div class="p-in-s">
             <h1 class="p-h1">We scale ambitious brands to the moon.</h1>
-            <p class="p-lead">A full-service digital agency specializing in conversion rate optimization and performance marketing.</p>
+            <p class="p-lead">A full-service digital product agency specializing in conversion rate optimization, bespoke design systems, and rapid web architecture.</p>
             <div class="p-btns" style="justify-content:center">
-              <a href="#" class="p-btn p-btn-p">Start a project</a>
+              <a href="#" class="p-btn p-btn-p">Start a project →</a>
             </div>
           </div>
         </div>
-        <div class="p-sec" style="background:var(--muted); padding-top:80px; padding-bottom:80px;">
+        <div class="p-sec" id="services" style="background:var(--muted); padding-top:80px; padding-bottom:80px;">
           <div class="p-in">
             <h2 class="p-h2" style="font-size:24px; text-align:center; margin-bottom:40px;">How we work</h2>
             <div class="hw-grid">
               <div class="hw-card">
                 <div class="hw-num">1</div>
                 <div class="port-title">Strategy</div>
-                <div class="port-desc">We start with your goals, not our template — a plan built around what actually moves your business.</div>
+                <div class="port-desc">We start with your revenue goals, not our template — a battle-tested roadmap built around what actually moves the needle.</div>
               </div>
               <div class="hw-card">
                 <div class="hw-num">2</div>
                 <div class="port-title">Design</div>
-                <div class="port-desc">Interfaces that look considered, not default. Every screen earns its place.</div>
+                <div class="port-desc">Interfaces that look considered, authoritative, and polished. Every screen earns its place and drives conversions.</div>
               </div>
               <div class="hw-card">
                 <div class="hw-num">3</div>
                 <div class="port-title">Build</div>
-                <div class="port-desc">Production-grade code, shipped fast, maintained properly.</div>
+                <div class="port-desc">Production-grade Next.js 15 code, zero technical debt, high-velocity delivery, and complete documentation.</div>
               </div>
             </div>
           </div>
         </div>
-        <div class="p-sec">
+        <div class="p-sec" id="work">
           <div class="p-in">
-            <h2 class="p-h2" style="font-size:24px; margin-bottom:40px;">Case studies</h2>
+            <h2 class="p-h2" style="font-size:24px; margin-bottom:40px;">Client Case Studies</h2>
             <div class="port-grid" style="grid-template-columns:repeat(3,1fr)">
               <a href="#" class="port-card">
-                <div class="port-img" style="aspect-ratio:4/3">C</div>
+                <div class="port-img" style="aspect-ratio:4/3; background:linear-gradient(135deg, rgba(184,115,51,.2), var(--card)); opacity:1; font-size:24px; color:var(--primary);">+140% Conv</div>
                 <div class="port-info">
                   <div class="port-title">CloudTech Migration</div>
-                  <div class="port-desc">Enterprise system overhaul.</div>
+                  <div class="port-desc">Complete SaaS platform re-architecture to Next.js 15.</div>
                 </div>
               </a>
               <a href="#" class="port-card">
-                <div class="port-img" style="aspect-ratio:4/3">F</div>
+                <div class="port-img" style="aspect-ratio:4/3; background:linear-gradient(135deg, rgba(14,165,233,.2), var(--card)); opacity:1; font-size:24px; color:#0ea5e9;">$4.2M Volume</div>
                 <div class="port-info">
                   <div class="port-title">FinApp Redesign</div>
-                  <div class="port-desc">Modernizing legacy banking.</div>
+                  <div class="port-desc">Modernizing legacy fintech with Better Auth and Stripe.</div>
                 </div>
               </a>
               <a href="#" class="port-card">
-                <div class="port-img" style="aspect-ratio:4/3">S</div>
+                <div class="port-img" style="aspect-ratio:4/3; background:linear-gradient(135deg, rgba(16,185,129,.2), var(--card)); opacity:1; font-size:24px; color:#10b981;">3x Faster</div>
                 <div class="port-info">
-                  <div class="port-title">StreamLine</div>
-                  <div class="port-desc">Conversion optimization.</div>
+                  <div class="port-title">StreamLine Platform</div>
+                  <div class="port-desc">Sub-second database latency on Drizzle ORM + Neon.</div>
                 </div>
               </a>
             </div>
           </div>
         </div>
+        <div class="p-sec" style="padding-top:0;">
+          <div class="p-in">
+            <div class="p-cta-wrap">
+              <h2 class="p-h2" style="font-size:30px;">Let's build something worth shipping</h2>
+              <p class="p-lead" style="margin-bottom:24px;">Tell us about your project — we'll review your brief and reply within 24 hours.</p>
+              <a href="#" class="p-btn p-btn-p">Get in touch →</a>
+            </div>
+          </div>
+        </div>
+        ${getFooterHtml()}
       `,
       ecommerce: `
         ${getNavHtml('ecommerce')}
-        <div class="p-sec" style="text-align:center;">
+        <div class="p-sec" style="text-align:center; padding-top:130px; padding-bottom:72px;">
           <div class="p-in-xs">
-            <h1 class="p-h1 sm">The Fall Collection is here.</h1>
-            <p class="p-lead">Discover our latest premium essentials crafted for comfort and style.</p>
+            <div class="p-badge">🛍️ New Fall Collection</div>
+            <h1 class="p-h1 sm">Built for Builders</h1>
+            <p class="p-lead">Discover our latest premium essentials crafted for engineers, designers, and creators.</p>
             <div class="p-btns" style="justify-content:center">
-              <a href="#" class="p-btn p-btn-p">Shop now</a>
+              <a href="#shop" class="p-btn p-btn-p">Browse catalog →</a>
             </div>
           </div>
         </div>
         
-        <div class="p-sec" style="padding-top:0;">
+        <div class="p-sec" id="shop" style="padding-top:0;">
           <div class="p-in">
             <div class="ec-grid">
-              <a href="#" class="ec-card">
-                <div class="ec-img">E</div>
+              <div class="ec-card">
+                <div class="ec-img" style="background:linear-gradient(135deg, rgba(184,115,51,.15), var(--muted)); opacity:1; font-size:32px;">👕</div>
                 <div style="padding:16px">
-                  <div style="font-size:14px; font-weight:600; color:var(--fg)">Everyday Tee</div>
-                  <div class="ec-price">$35.00</div>
+                  <div style="font-size:14px; font-weight:600; color:var(--fg)">Heavyweight Developer Tee</div>
+                  <div class="ec-price">$38.00</div>
+                  <button class="p-btn p-btn-sm p-btn-p" style="width:100%; margin-top:12px; font-size:12px; padding:6px 0;">Add to cart</button>
                 </div>
-              </a>
-              <a href="#" class="ec-card">
-                <div class="ec-img">C</div>
+              </div>
+              <div class="ec-card">
+                <div class="ec-img" style="background:linear-gradient(135deg, rgba(14,165,233,.15), var(--muted)); opacity:1; font-size:32px;">🎒</div>
                 <div style="padding:16px">
-                  <div style="font-size:14px; font-weight:600; color:var(--fg)">Canvas Tote</div>
-                  <div class="ec-price">$45.00</div>
+                  <div style="font-size:14px; font-weight:600; color:var(--fg)">Waterproof Commuter Tote</div>
+                  <div class="ec-price">$65.00</div>
+                  <button class="p-btn p-btn-sm p-btn-p" style="width:100%; margin-top:12px; font-size:12px; padding:6px 0;">Add to cart</button>
                 </div>
-              </a>
-              <a href="#" class="ec-card">
-                <div class="ec-img">M</div>
+              </div>
+              <div class="ec-card">
+                <div class="ec-img" style="background:linear-gradient(135deg, rgba(16,185,129,.15), var(--muted)); opacity:1; font-size:32px;">⌨️</div>
                 <div style="padding:16px">
-                  <div style="font-size:14px; font-weight:600; color:var(--fg)">Minimalist Watch</div>
-                  <div class="ec-price">$120.00</div>
+                  <div style="font-size:14px; font-weight:600; color:var(--fg)">Custom Mechanical Board</div>
+                  <div class="ec-price">$145.00</div>
+                  <button class="p-btn p-btn-sm p-btn-p" style="width:100%; margin-top:12px; font-size:12px; padding:6px 0;">Add to cart</button>
                 </div>
-              </a>
-              <a href="#" class="ec-card">
-                <div class="ec-img">L</div>
+              </div>
+              <div class="ec-card">
+                <div class="ec-img" style="background:linear-gradient(135deg, rgba(139,92,246,.15), var(--muted)); opacity:1; font-size:32px;">📓</div>
                 <div style="padding:16px">
-                  <div style="font-size:14px; font-weight:600; color:var(--fg)">Leather Wallet</div>
-                  <div class="ec-price">$60.00</div>
+                  <div style="font-size:14px; font-weight:600; color:var(--fg)">Full-Grain Leather Notebook</div>
+                  <div class="ec-price">$42.00</div>
+                  <button class="p-btn p-btn-sm p-btn-p" style="width:100%; margin-top:12px; font-size:12px; padding:6px 0;">Add to cart</button>
                 </div>
-              </a>
+              </div>
             </div>
           </div>
         </div>
+        ${getFooterHtml()}
       `,
       content: `
         ${getNavHtml('content')}
-        <div class="p-sec" style="text-align:center;">
+        <div class="p-sec" style="text-align:center; padding-top:140px; padding-bottom:80px;">
           <div class="p-in-xs">
             <h1 class="p-h1 sm">{{brand}}</h1>
-            <p class="p-lead">Welcome to my digital garden. I write about technology, design, and business.</p>
-            <div style="display:flex; gap:12px; max-width:440px; margin:0 auto;">
-              <input type="email" placeholder="Enter your email" style="flex:1; padding:14px 20px; border-radius:12px; border:1px solid var(--border); background:var(--bg); color:var(--fg); font-family:var(--ff-sans); font-size:15px; outline:none;" />
-              <button class="p-btn p-btn-p">Subscribe</button>
+            <p class="p-lead">Welcome to my digital garden. Deep essays on software engineering, UI design systems, and distributed systems.</p>
+            <div style="display:flex; gap:10px; max-width:440px; margin:0 auto;">
+              <input type="email" placeholder="Enter your email" style="flex:1; padding:12px 18px; border-radius:10px; border:1px solid var(--border); background:var(--bg); color:var(--fg); font-family:var(--ff-sans); font-size:14px; outline:none;" />
+              <button class="p-btn p-btn-p" style="padding:12px 24px; font-size:14px;">Subscribe</button>
             </div>
           </div>
         </div>
 
-        <div class="p-sec" style="padding-top:0;">
+        <div class="p-sec" id="posts" style="padding-top:0;">
           <div class="p-in-s">
-            <h2 class="p-h2" style="font-size:20px; margin-bottom:32px;">Latest posts</h2>
-            <div style="display:flex; flex-direction:column; gap:24px;">
+            <h2 class="p-h2" style="font-size:22px; margin-bottom:28px;">Recent Articles</h2>
+            <div style="display:flex; flex-direction:column; gap:20px;">
               <a href="#" class="post-card">
-                <div class="post-img">IMG</div>
+                <div class="post-img" style="background:linear-gradient(135deg, rgba(184,115,51,.2), var(--card)); opacity:1; font-size:24px;">⚛️</div>
                 <div>
-                  <h3 class="post-title">The future of web development is composable</h3>
-                  <p class="post-exc">An in-depth look at how component-driven architectures are reshaping the way we build the internet.</p>
+                  <div style="font-size:11px; color:var(--primary); font-weight:600; text-transform:uppercase; margin-bottom:4px;">Architecture · 6 min read</div>
+                  <h3 class="post-title">Building Composable Web Architectures in Next.js 15</h3>
+                  <p class="post-exc">An in-depth guide to component-driven design patterns, streaming server components, and React 19 hooks.</p>
                   <p class="post-date">October 24, 2026</p>
                 </div>
               </a>
               <a href="#" class="post-card">
-                <div class="post-img">IMG</div>
+                <div class="post-img" style="background:linear-gradient(135deg, rgba(14,165,233,.2), var(--card)); opacity:1; font-size:24px;">🔐</div>
                 <div>
-                  <h3 class="post-title">Designing for accessibility</h3>
-                  <p class="post-exc">Why inclusive design is not just a nice-to-have, but a core requirement for modern applications.</p>
-                  <p class="post-date">September 12, 2026</p>
+                  <div style="font-size:11px; color:var(--primary); font-weight:600; text-transform:uppercase; margin-bottom:4px;">Security · 5 min read</div>
+                  <h3 class="post-title">Better Auth vs Auth.js: Why Modern Starters Switched</h3>
+                  <p class="post-exc">Analyzing session latency, edge cookie security, and multi-tenant database adapters in modern web apps.</p>
+                  <p class="post-date">September 18, 2026</p>
+                </div>
+              </a>
+              <a href="#" class="post-card">
+                <div class="post-img" style="background:linear-gradient(135deg, rgba(16,185,129,.2), var(--card)); opacity:1; font-size:24px;">🗄️</div>
+                <div>
+                  <div style="font-size:11px; color:var(--primary); font-weight:600; text-transform:uppercase; margin-bottom:4px;">Database · 8 min read</div>
+                  <h3 class="post-title">High-Performance Vector Searches with pgvector and Drizzle</h3>
+                  <p class="post-exc">How to implement HNSW index caching, cosine similarity pruning, and sub-10ms semantic retrieval.</p>
+                  <p class="post-date">August 29, 2026</p>
                 </div>
               </a>
             </div>
           </div>
         </div>
+        ${getFooterHtml()}
       `,
       marketing: `
         ${getNavHtml('marketing')}
-        <div class="p-sec h-saas" style="padding-top:160px; padding-bottom:160px;">
+        <div class="p-sec h-saas" style="padding-top:150px; padding-bottom:120px;">
           <div class="p-in-m">
-            <h1 class="p-h1">Grow your audience. Own your data.</h1>
-            <p class="p-lead">The all-in-one marketing platform for creators who want to turn their passion into a sustainable business.</p>
-            <div style="display:flex; gap:12px; max-width:440px; margin:0 auto;">
-              <input type="email" placeholder="Enter your email" style="flex:1; padding:14px 20px; border-radius:12px; border:1px solid var(--border); background:var(--bg); color:var(--fg); font-family:var(--ff-sans); font-size:15px; outline:none;" />
+            <div class="p-badge">🚀 Private Beta Opening Soon</div>
+            <h1 class="p-h1">Grow your audience.<br><span style="font-style:italic; color:var(--primary)">Own your data.</span></h1>
+            <p class="p-lead">The all-in-one platform for founders and developers who want to launch products without vendor lock-in.</p>
+            <div style="display:flex; gap:10px; max-width:460px; margin:0 auto;">
+              <input type="email" placeholder="Enter your work email" style="flex:1; padding:14px 20px; border-radius:12px; border:1px solid var(--border); background:var(--card); color:var(--fg); font-family:var(--ff-sans); font-size:14px; outline:none;" />
               <button class="p-btn p-btn-p">Join Waitlist</button>
             </div>
-            <p style="margin-top:16px; font-size:13px; color:var(--muted-fg);">Join 10,000+ creators building with us.</p>
+            <p style="margin-top:18px; font-size:13px; color:var(--muted-fg);">Join 10,000+ developers building with us.</p>
           </div>
         </div>
+        <!-- Features Preview for Marketing -->
+        <div class="p-sec" style="background:var(--muted); padding-top:80px; padding-bottom:80px;">
+          <div class="p-in">
+            <div style="text-align:center; margin-bottom:48px;">
+              <h2 class="p-h2">Why builders choose LaunchPad</h2>
+            </div>
+            <div class="p-feat-grid">
+              <div class="p-feat-card">
+                <div class="p-feat-icon">⚡</div>
+                <div class="p-feat-title">Ship in Minutes</div>
+                <div class="p-feat-desc">Pre-wired auth, database, and payments so you focus exclusively on your unique product value.</div>
+              </div>
+              <div class="p-feat-card">
+                <div class="p-feat-icon">🔒</div>
+                <div class="p-feat-title">Self-Hosted & Private</div>
+                <div class="p-feat-desc">Full source code ownership. Deploy on your own Vercel, Railway, or AWS infrastructure.</div>
+              </div>
+              <div class="p-feat-card">
+                <div class="p-feat-icon">📈</div>
+                <div class="p-feat-title">Instant Conversion Engine</div>
+                <div class="p-feat-desc">Pre-built waitlist forms, automated leads inbox, and newsletter capture out of the box.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        ${getFooterHtml()}
       `
     };
 
@@ -882,10 +1201,22 @@
       });
     });
 
-    document.getElementById('dark-mode').addEventListener('change', (e) => {
-      state.dark = e.target.checked;
-      renderPreview();
-    });
+    const dmInput = document.getElementById('dark-mode');
+    if (dmInput) {
+      dmInput.addEventListener('change', (e) => {
+        state.dark = e.target.checked;
+        renderPreview();
+      });
+    }
+
+    function toggleTheme() {
+      const dm = document.getElementById('dark-mode');
+      if (dm) {
+        dm.checked = !dm.checked;
+        state.dark = dm.checked;
+        renderPreview();
+      }
+    }
 
     // Initial Render
     renderPreview();
